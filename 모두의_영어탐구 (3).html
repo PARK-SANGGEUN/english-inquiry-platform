@@ -1,0 +1,1286 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>모두의 영어로 탐구하기</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Noto+Sans+KR:wght@300;400;500;700;900&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0D0F1A;--surface:#161929;--card:#1E2340;--border:#2A3060;--gold:#F5C842;--gold2:#FFE082;--rose:#FF7096;--teal:#4DD9C0;--violet:#9B7FFF;--sky:#60C3FF;--green:#6BDA8A;--orange:#FFB347;--text0:#FFF;--text1:#D0D6F0;--text2:#8A94C0;--text3:#505880;--r:14px;--r2:22px}
+*{margin:0;padding:0;box-sizing:border-box}body{background:var(--bg);color:var(--text1);font-family:'Noto Sans KR',sans-serif;min-height:100vh;overflow-x:hidden}
+.stars{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}.star{position:absolute;background:#fff;border-radius:50%;animation:twinkle var(--d,3s) var(--delay,0s) infinite}
+@keyframes twinkle{0%,100%{opacity:.1}50%{opacity:.8}}@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+@keyframes rollAnim{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-4px) scale(1.04)}}
+header{position:sticky;top:0;z-index:200;background:rgba(13,15,26,.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);padding:10px 18px;display:flex;align-items:center;gap:12px}
+.logo-mark{width:34px;height:34px;background:linear-gradient(135deg,var(--gold),var(--rose));border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:900;color:#000;flex-none;cursor:pointer;font-family:'Playfair Display',serif}
+.hdr-title{font-family:'Playfair Display',serif;font-size:clamp(11px,2vw,15px);font-weight:700;color:var(--text0);cursor:pointer}
+.hdr-right{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#backBtn{display:none;align-items:center;gap:5px;background:var(--card);border:1px solid var(--border);color:var(--text1);padding:6px 13px;border-radius:99px;font-size:12px;cursor:pointer;transition:.2s;font-family:inherit}
+#backBtn:hover{background:var(--border)}
+.manual-btn{background:rgba(245,200,66,.12);border:1px solid rgba(245,200,66,.35);color:var(--gold);padding:6px 12px;border-radius:8px;font-size:11.5px;font-weight:700;cursor:pointer;transition:.2s;white-space:nowrap;font-family:inherit}
+.manual-btn:hover{background:rgba(245,200,66,.25)}
+#home{position:relative;z-index:1}
+.home-nav{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;padding:0 14px 22px;position:relative;z-index:1}
+.hnav{background:var(--card);border:1px solid var(--border);color:var(--text2);padding:8px 14px;border-radius:11px;font-size:12px;cursor:pointer;transition:.2s;font-weight:600;font-family:inherit}
+.hnav:hover{border-color:var(--gold);color:var(--gold)}.hnav.active{background:linear-gradient(135deg,rgba(245,200,66,.15),rgba(155,127,255,.15));border-color:var(--gold);color:var(--gold)}
+.home-sec{display:none;position:relative;z-index:1}.home-sec.active{display:block}
+.feat-hdr{text-align:center;padding:8px 20px 22px;max-width:680px;margin:0 auto}
+.feat-hdr h2{font-family:'Playfair Display',serif;font-size:clamp(18px,3vw,28px);font-weight:900;color:var(--text0);margin-bottom:7px}
+.feat-hdr p{font-size:13px;color:var(--text2);line-height:1.8}
+.hero{text-align:center;padding:clamp(28px,5vw,56px) 20px clamp(16px,3vw,28px)}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(245,200,66,.1);border:1px solid rgba(245,200,66,.28);border-radius:99px;padding:5px 16px;font-size:11px;color:var(--gold);font-weight:700;letter-spacing:.08em;margin-bottom:16px}
+.hero-badge span{animation:spin 4s linear infinite;display:inline-block}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(22px,5vw,52px);font-weight:900;color:var(--text0);line-height:1.1;margin-bottom:5px}
+.hero h1 em{font-style:italic;color:var(--gold)}.sign-wrap{margin:12px auto;height:34px;display:flex;justify-content:center}
+#signSvg{width:290px;max-width:86vw;height:34px;overflow:visible}
+.hero-desc{max-width:540px;margin:16px auto 0;font-size:clamp(12px,1.7vw,14px);color:var(--text2);line-height:1.85}.hero-desc b{color:var(--gold)}
+.hero-stats{display:flex;justify-content:center;gap:clamp(18px,4vw,46px);margin-top:20px;flex-wrap:wrap}
+.stat-n{font-family:'Playfair Display',serif;font-size:clamp(20px,3.5vw,32px);font-weight:900;color:var(--gold);text-align:center}.stat-l{font-size:10.5px;color:var(--text3);margin-top:2px;text-align:center}
+.filter-bar{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;padding:0 14px 22px;position:relative;z-index:1}
+.fb{background:var(--card);border:1px solid var(--border);color:var(--text2);padding:6px 14px;border-radius:99px;font-size:11px;cursor:pointer;transition:.18s;font-weight:500;font-family:inherit}
+.fb:hover,.fb.on{background:var(--gold);border-color:var(--gold);color:#000;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:16px;padding:0 16px 50px;max-width:1280px;margin:0 auto;position:relative;z-index:1}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--r2);overflow:hidden;cursor:pointer;transition:transform .22s,box-shadow .22s;position:relative}
+.card:hover{transform:translateY(-5px);box-shadow:0 18px 44px rgba(0,0,0,.55)}
+.card-glow{position:absolute;inset:0;border-radius:var(--r2);opacity:0;transition:.3s;pointer-events:none}.card:hover .card-glow{opacity:1}
+.card-scene{height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px;position:relative;overflow:hidden}
+.card-body{padding:14px 16px 16px}.card-src{font-size:10px;color:var(--text3);margin-bottom:4px;font-weight:600;letter-spacing:.05em}
+.card-ttl{font-family:'Playfair Display',serif;font-size:15px;font-weight:700;color:var(--text0);line-height:1.3;margin-bottom:7px}
+.card-q{font-size:11px;color:var(--text2);font-style:italic;border-left:2px solid var(--gold);padding-left:8px;margin-bottom:10px;line-height:1.6}
+.card-tags{display:flex;flex-wrap:wrap;gap:5px}.tag{font-size:10px;padding:2px 8px;border-radius:99px;font-weight:600;border:1px solid;white-space:nowrap}
+#topicPage{display:none;position:relative;z-index:1;padding:18px;max-width:840px;margin:0 auto}
+.t-src{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.08em;padding:4px 12px;border-radius:99px;margin-bottom:11px}
+.t-title{font-family:'Playfair Display',serif;font-size:clamp(19px,3.5vw,32px);font-weight:900;color:var(--text0);line-height:1.2;margin-bottom:9px}
+.t-intro{font-size:13px;color:var(--text2);line-height:1.85;margin-bottom:22px}
+.char-stage{background:var(--surface);border:1px solid var(--border);border-radius:var(--r2);padding:18px;margin-bottom:24px;text-align:center;min-height:190px;display:flex;align-items:center;justify-content:center}
+.sec-ttl{font-family:'Playfair Display',serif;font-size:17px;font-weight:700;color:var(--text0);margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.sec-ttl::after{content:'';flex:1;height:1px;background:var(--border)}
+.passage-wrap{display:flex;flex-direction:column;gap:12px;margin-bottom:26px}
+.pb{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);overflow:hidden}
+.pb-hdr{display:flex;align-items:center;gap:10px;padding:13px 16px;cursor:pointer;user-select:none}
+.pb-num{width:24px;height:24px;border-radius:50%;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-none}
+.pb-lbl{font-size:12px;font-weight:700;color:var(--text0);flex:1}.pb-chev{color:var(--text3);transition:.25s;font-size:13px}
+.pb.open .pb-chev{transform:rotate(180deg)}.pb-body{display:none;padding:0 16px 16px}.pb.open .pb-body{display:block}
+.en-full{background:rgba(255,255,255,.03);border-radius:10px;padding:14px 16px;margin-bottom:12px;border-left:3px solid var(--gold)}
+.en-full p{font-family:'Playfair Display',serif;font-size:clamp(13px,1.9vw,15.5px);color:var(--text0);line-height:1.95;font-style:italic;margin-bottom:7px}.en-full p:last-child{margin-bottom:0}
+mark{background:rgba(245,200,66,.22);color:var(--gold);padding:1px 4px;border-radius:4px;font-style:normal;font-weight:700;cursor:help}
+.ko-box{background:rgba(77,217,192,.05);border:1px solid rgba(77,217,192,.18);border-radius:10px;padding:12px 15px;margin-bottom:10px}
+.ko-box .ko-ttl{font-size:10px;font-weight:800;color:var(--teal);letter-spacing:.1em;margin-bottom:5px}.ko-box p{font-size:12.5px;color:var(--text1);line-height:1.85}
+.vocab-row{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}.vocab{font-size:11px;padding:3px 8px;border-radius:6px;background:rgba(155,127,255,.14);border:1px solid rgba(155,127,255,.28);color:var(--violet);font-weight:600}
+.notice{font-size:12px;color:var(--text3);background:var(--card);border-radius:8px;padding:10px 12px;line-height:1.7}.notice b{color:var(--text2)}
+.inq-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr));gap:13px;margin-bottom:26px}
+.iq{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:16px;transition:.2s}.iq:hover{transform:translateY(-2px);border-color:rgba(245,200,66,.35)}
+.iq-icon{font-size:24px;margin-bottom:8px}.iq-sub{font-size:10px;font-weight:800;letter-spacing:.09em;margin-bottom:5px}
+.iq-q{font-size:13px;color:var(--text0);font-weight:700;line-height:1.6;margin-bottom:7px}
+.iq-why{font-size:11px;color:var(--text3);line-height:1.7;margin-bottom:7px;font-style:italic;border-left:2px solid rgba(245,200,66,.3);padding-left:7px}
+.iq-how{font-size:11.5px;color:var(--text2);line-height:1.7}.iq-tag{margin-top:9px;font-size:10px;padding:2px 8px;border-radius:99px;display:inline-block;font-weight:700}
+.think-box{background:linear-gradient(135deg,rgba(245,200,66,.07),rgba(155,127,255,.07));border:1px solid rgba(245,200,66,.18);border-radius:var(--r2);padding:20px;margin-bottom:26px}
+.think-box h3{font-family:'Playfair Display',serif;font-size:16px;color:var(--gold);margin-bottom:12px}
+.tq{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:12px 14px;margin-bottom:8px}.tq:last-child{margin-bottom:0}
+.tq-n{font-size:9px;font-weight:800;color:var(--gold);letter-spacing:.1em;margin-bottom:3px}.tq p{font-size:12.5px;color:var(--text1);line-height:1.75}
+.memo-panel{background:linear-gradient(135deg,rgba(107,218,138,.08),rgba(77,217,192,.08));border:1px solid rgba(107,218,138,.25);border-radius:var(--r2);padding:18px;margin-bottom:26px}
+.memo-panel h3{font-size:14px;font-weight:700;color:var(--green);margin-bottom:10px}
+.memo-ta{width:100%;background:var(--card);border:1px solid var(--border);border-radius:var(--r);color:var(--text1);font-family:'Noto Sans KR',sans-serif;font-size:13px;padding:11px 13px;resize:vertical;min-height:80px;line-height:1.7}
+.memo-ta:focus{outline:none;border-color:var(--green)}.memo-row{display:flex;gap:8px;margin-top:9px;flex-wrap:wrap;align-items:center}
+.memo-save{background:var(--green);border:none;border-radius:8px;color:#000;font-weight:700;font-size:12.5px;padding:8px 18px;cursor:pointer;font-family:inherit;transition:.2s}.memo-save:hover{transform:scale(1.04)}
+.memo-saved{font-size:11.5px;color:var(--green);display:none}
+.net-wrap{padding:0 16px 20px;max-width:1080px;margin:0 auto}
+.net-legend{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:0 14px 18px}
+.net-leg{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--text2)}.net-leg-dot{width:9px;height:9px;border-radius:50%;flex-none}
+#netCanvas{display:block;width:100%;border-radius:var(--r2);background:var(--surface);border:1px solid var(--border);cursor:pointer;touch-action:none}
+.ntip{position:fixed;background:#1a1e35;border:1px solid var(--gold);border-radius:9px;padding:7px 12px;font-size:12px;color:var(--gold2);z-index:300;pointer-events:none;opacity:0;transition:.15s;max-width:200px;line-height:1.6}
+.battle-wrap{padding:0 16px 36px;max-width:880px;margin:0 auto}
+.battle-pick{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:20px}
+.bpick{background:var(--card);border:1px solid var(--border);border-radius:9px;padding:7px 14px;font-size:11.5px;color:var(--text2);cursor:pointer;transition:.2s;font-family:inherit}
+.bpick:hover,.bpick.sel{background:var(--gold);color:#000;border-color:var(--gold);font-weight:700}
+.battle-arena{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:start;margin-bottom:18px}
+@media(max-width:580px){.battle-arena{grid-template-columns:1fr}.bvs{display:none}}
+.battle-card{background:var(--surface);border:2px solid var(--border);border-radius:var(--r2);padding:16px;transition:.3s}
+.battle-card.wl{border-color:var(--gold);box-shadow:0 0 18px rgba(245,200,66,.28)}.battle-card.wr{border-color:var(--violet);box-shadow:0 0 18px rgba(155,127,255,.28)}
+.battle-card h3{font-family:'Playfair Display',serif;font-size:14px;color:var(--text0);margin-bottom:7px}
+.bq{font-size:11px;color:var(--text2);font-style:italic;line-height:1.65;border-left:2px solid var(--gold);padding-left:7px;margin-bottom:10px}
+.battle-card ul{font-size:12px;color:var(--text1);line-height:1.85;list-style:none}.battle-card ul li::before{content:"• ";color:var(--gold)}
+.bvs{font-family:'Playfair Display',serif;font-size:26px;font-weight:900;color:var(--rose);text-align:center;align-self:center;text-shadow:0 0 18px rgba(255,112,150,.5)}
+.battle-bot{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:15px;margin-bottom:14px}
+.bq-main{font-size:13px;font-weight:700;color:var(--text0);margin-bottom:11px}
+.bvote-row{display:flex;gap:10px;justify-content:center;margin-bottom:14px;flex-wrap:wrap}
+.bvote{padding:9px 22px;border-radius:99px;font-size:12.5px;font-weight:700;cursor:pointer;border:2px solid;transition:.22s;font-family:inherit}.bvote:hover{transform:scale(1.04)}
+.bvote-l{background:rgba(245,200,66,.12);border-color:var(--gold);color:var(--gold)}.bvote-r{background:rgba(155,127,255,.12);border-color:var(--violet);color:var(--violet)}
+.battle-ta{width:100%;background:var(--card);border:1px solid var(--border);border-radius:var(--r);color:var(--text1);font-family:'Noto Sans KR',sans-serif;font-size:13px;padding:11px 13px;resize:vertical;min-height:80px;line-height:1.7}
+.battle-ta:focus{outline:none;border-color:var(--gold)}
+.battle-save{margin-top:9px;background:var(--teal);border:none;border-radius:8px;color:#000;font-weight:700;font-size:12.5px;padding:8px 18px;cursor:pointer;font-family:inherit;transition:.2s}.battle-save:hover{transform:scale(1.04)}
+.battle-ok{font-size:12px;color:var(--teal);margin-top:6px;display:none}
+.combo-wrap{padding:0 16px 36px;max-width:780px;margin:0 auto}
+.combo-slots{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
+@media(max-width:480px){.combo-slots{grid-template-columns:1fr}}
+.slot{background:var(--surface);border:2px dashed var(--border);border-radius:var(--r2);padding:16px 10px;text-align:center;min-height:100px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;transition:.25s}
+.slot.rolling{border-color:var(--gold);animation:rollAnim .15s ease infinite}
+.slot-icon{font-size:26px}.slot-lbl{font-size:9.5px;font-weight:800;letter-spacing:.1em;margin-bottom:2px}.slot-val{font-size:12.5px;font-weight:700;color:var(--text0);line-height:1.4;text-align:center}
+.combo-btn{display:block;margin:0 auto 18px;background:linear-gradient(135deg,var(--gold),var(--rose));border:none;border-radius:99px;color:#000;font-weight:900;font-size:14px;padding:11px 34px;cursor:pointer;transition:.22s;font-family:inherit}
+.combo-btn:hover{transform:scale(1.05);box-shadow:0 7px 22px rgba(245,200,66,.35)}
+.combo-result{background:var(--surface);border:1px solid var(--border);border-radius:var(--r2);padding:20px;display:none}
+.cr-title{font-family:'Playfair Display',serif;font-size:16px;color:var(--gold);margin-bottom:9px}
+.cr-idea{font-size:13px;color:var(--text1);line-height:1.85;margin-bottom:13px}
+.cr-steps{display:flex;flex-direction:column;gap:7px}.cr-step{background:var(--card);border-radius:9px;padding:10px 13px;font-size:12px;color:var(--text2);line-height:1.7;border-left:3px solid var(--teal)}
+.combo-hist{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}.ch-tag{background:var(--card);border:1px solid var(--border);border-radius:7px;padding:3px 9px;font-size:10.5px;color:var(--text3);cursor:pointer;transition:.2s}.ch-tag:hover{color:var(--gold);border-color:var(--gold)}
+.sim-wrap{padding:0 16px 36px;max-width:880px;margin:0 auto}
+.sim-pick{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:20px}
+.spick{background:var(--card);border:1px solid var(--border);border-radius:9px;padding:7px 14px;font-size:11.5px;color:var(--text2);cursor:pointer;transition:.2s;font-family:inherit}.spick:hover,.spick.on{background:var(--violet);color:#fff;border-color:var(--violet)}
+.sim-box{background:var(--surface);border:1px solid var(--border);border-radius:var(--r2);padding:20px;margin-bottom:16px}
+.sim-box h3{font-size:14px;font-weight:700;color:var(--text0);margin-bottom:5px}.sim-desc{font-size:12px;color:var(--text3);margin-bottom:14px;line-height:1.7}
+.srow{display:flex;align-items:center;gap:10px;margin-bottom:10px}.srow label{font-size:12px;color:var(--text2);min-width:140px;flex-none}
+.srow input[type=range]{flex:1;accent-color:var(--gold)}.sval{font-size:12px;font-weight:700;color:var(--gold);min-width:80px;text-align:right}
+#simCanvas{width:100%;height:200px;border-radius:9px;background:var(--card);display:block;border:1px solid var(--border)}
+.sim-insight{background:rgba(77,217,192,.07);border:1px solid rgba(77,217,192,.2);border-radius:9px;padding:11px 13px;font-size:12.5px;color:var(--teal);line-height:1.75;margin-top:12px}
+.pf-wrap,.act-wrap{padding:0 16px 36px;max-width:880px;margin:0 auto}
+.pf-stats{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-bottom:20px}
+.pf-stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:14px 20px;text-align:center;flex:1;min-width:90px}
+.pf-stat-n{font-family:'Playfair Display',serif;font-size:26px;font-weight:900;color:var(--gold)}.pf-stat-l{font-size:10.5px;color:var(--text3);margin-top:2px}
+.action-bar{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-bottom:20px}
+.abtn{padding:9px 20px;border-radius:9px;font-size:12.5px;font-weight:700;cursor:pointer;transition:.2s;border:none;font-family:inherit}.abtn:hover{transform:scale(1.04)}
+.abtn-print{background:linear-gradient(135deg,var(--gold),var(--rose));color:#000}.abtn-html{background:linear-gradient(135deg,var(--teal),var(--sky));color:#000}
+.abtn-load{background:var(--card);border:1px solid var(--border);color:var(--text2)}.abtn-clear{background:var(--card);border:1px solid var(--border);color:var(--text3)}
+.abtn-green{background:linear-gradient(135deg,var(--green),var(--teal));color:#000}
+.pf-entries{display:flex;flex-direction:column;gap:11px}
+.pf-entry{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:15px;animation:fadeUp .4s ease both}
+.pf-entry-top{display:flex;align-items:flex-start;gap:9px;margin-bottom:7px}
+.pf-entry-src{font-size:9.5px;color:var(--text3);font-weight:700;margin-bottom:2px}.pf-entry-ttl{font-size:13px;font-weight:700;color:var(--text0);flex:1}
+.pf-del{background:none;border:1px solid var(--border);border-radius:6px;color:var(--text3);padding:3px 8px;font-size:10.5px;cursor:pointer;flex-none;font-family:inherit;transition:.2s}.pf-del:hover{border-color:var(--rose);color:var(--rose)}
+.pf-memo{font-size:12px;color:var(--text2);line-height:1.75;background:var(--card);border-radius:8px;padding:9px 11px;white-space:pre-wrap}.pf-date{font-size:10px;color:var(--text3);margin-top:5px}
+.pf-empty{text-align:center;padding:44px 18px;color:var(--text3);font-size:13.5px;line-height:1.85}
+.act-top{display:flex;gap:9px;flex-wrap:wrap;align-items:center;justify-content:center;margin-bottom:20px}
+.act-select{background:var(--card);border:1px solid var(--border);border-radius:9px;color:var(--text1);padding:8px 14px;font-size:12.5px;font-family:inherit;cursor:pointer;max-width:260px}
+.act-sheet{background:var(--surface);border:1px solid var(--border);border-radius:var(--r2);padding:22px;margin-bottom:16px}
+.act-sheet h3{font-family:'Playfair Display',serif;font-size:17px;color:var(--text0);margin-bottom:5px}.act-sheet .act-src{font-size:10.5px;color:var(--text3);margin-bottom:14px;font-weight:700}
+.act-quote{background:var(--card);border-left:3px solid var(--gold);border-radius:8px;padding:12px 15px;font-size:13px;font-style:italic;color:var(--text0);line-height:1.85;margin-bottom:16px;font-family:'Playfair Display',serif}
+.act-q-block{margin-bottom:14px}.act-q-label{font-size:12px;font-weight:700;color:var(--gold);margin-bottom:6px}
+.act-ta{width:100%;background:var(--card);border:1px solid var(--border);border-radius:var(--r);color:var(--text1);font-family:'Noto Sans KR',sans-serif;font-size:12.5px;padding:10px 13px;resize:vertical;line-height:1.75}
+.act-ta:focus{outline:none;border-color:var(--gold)}
+.act-meta-row{display:flex;gap:10px;margin-bottom:18px;flex-wrap:wrap}
+.act-meta-row label{font-size:12px;color:var(--text2);align-self:center;white-space:nowrap}
+.act-meta-row input{flex:1;min-width:100px;background:var(--card);border:1px solid var(--border);border-radius:8px;color:var(--text1);font-family:inherit;font-size:13px;padding:7px 11px}
+.act-meta-row input:focus{outline:none;border-color:var(--gold)}
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.76);z-index:500;display:flex;align-items:center;justify-content:center;padding:16px}
+.modal-box{background:var(--surface);border:1px solid var(--border);border-radius:var(--r2);max-width:680px;width:100%;max-height:86vh;overflow-y:auto;padding:28px 26px;position:relative}
+.modal-box h2{font-family:'Playfair Display',serif;font-size:21px;color:var(--gold);margin-bottom:14px}
+.mtabs{display:flex;gap:8px;margin-bottom:18px}
+.mtab{background:var(--card);border:1px solid var(--border);border-radius:9px;padding:7px 16px;font-size:12.5px;color:var(--text2);cursor:pointer;font-weight:700;font-family:inherit;transition:.2s}.mtab.on{background:var(--gold);color:#000;border-color:var(--gold)}
+.modal-close{position:absolute;top:16px;right:18px;background:none;border:none;color:var(--text3);font-size:22px;cursor:pointer;transition:.2s;font-family:inherit}.modal-close:hover{color:var(--rose)}
+.msec{display:none}.msec.on{display:block}
+.ms{margin-bottom:18px}.ms h3{font-size:14px;font-weight:700;color:var(--teal);margin-bottom:8px}
+.ms p,.ms li{font-size:13px;color:var(--text1);line-height:1.85}.ms ul,.ms ol{padding-left:18px}.ms li{margin-bottom:5px}
+.ms .tip{background:rgba(245,200,66,.08);border:1px solid rgba(245,200,66,.2);border-radius:8px;padding:10px 13px;font-size:12.5px;color:var(--gold2);line-height:1.7;margin-top:8px}
+.tooltip{position:fixed;background:#1a1e35;border:1px solid var(--gold);border-radius:9px;padding:7px 11px;font-size:11.5px;color:var(--gold2);z-index:400;pointer-events:none;opacity:0;transition:.15s;max-width:210px;line-height:1.6}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--border);border-radius:99px}
+@media(max-width:600px){.grid{padding:0 10px 40px;gap:11px}#topicPage{padding:11px}.inq-grid{grid-template-columns:1fr}.battle-arena{grid-template-columns:1fr}.bvs{display:none}}
+</style>
+
+</head>
+<body>
+<div class="stars" id="stars"></div>
+<div class="tooltip" id="tip"></div>
+<div class="ntip" id="ntip"></div>
+
+<!-- MANUAL MODAL -->
+<div class="modal-overlay" id="manualModal" style="display:none" onclick="if(event.target===this)closeManual()">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeManual()">&#x2715;</button>
+    <h2>&#x1F4D6; 사용 설명서</h2>
+    <div class="mtabs">
+      <button class="mtab on" onclick="switchMtab('teacher',this)">&#x1F469;&#x200D;&#x1F3EB; 선생님용</button>
+      <button class="mtab" onclick="switchMtab('student',this)">&#x1F392; 학생용</button>
+    </div>
+    <div class="msec on" id="mtab-teacher">
+      <div class="ms"><h3>&#x1F3AF; 이 웹의 목적</h3><p>영화&#183;소설&#183;연설문 속 영어 원문을 출발점으로, 2022&#183;2015 개정 교육과정 과목과 자연스럽게 연결되는 탐구 주제를 학생이 스스로 발견하도록 돕는 플랫폼입니다.</p></div>
+      <div class="ms"><h3>&#x1F4CB; 수업 활용 방법</h3>
+        <ol><li>&#x1F4DA; <b>탐구 카드</b>에서 수업 주제와 연관된 카드를 선택해 함께 읽어보세요.</li>
+        <li>단락별 펼치기로 원문을 읽고, <b>노란 하이라이트 단어</b>에 마우스를 올려 어휘 확인.</li>
+        <li>탐구 주제 카드에서 "왜 이 원문과 연결되나"를 함께 토론하세요.</li>
+        <li>&#x1F4CA; <b>데이터 시뮬레이터</b>로 슬라이더를 움직이며 실시간 그래프 변화를 시연.</li>
+        <li>&#x2694;&#xFE0F; <b>제시문 대결</b>은 모둠 토론 수업에 활용. 투표 후 논거 작성이 핵심.</li>
+        <li>&#x1F9E9; <b>탐구 조합기</b>로 예상치 못한 탐구 주제를 즉석에서 만들어 아이디어 발산.</li></ol>
+        <div class="tip">&#x1F4A1; <b>세특 연계 팁:</b> 학생이 &#x1F4DD; 활동지 탭에서 작성한 내용을 HTML/PDF로 저장하면 세특 작성 근거 자료가 됩니다.</div>
+      </div>
+      <div class="ms"><h3>&#x1F4BE; 파일 저장&#183;불러오기 안내</h3>
+        <ul><li><b>포트폴리오 HTML 저장:</b> &#x1F3C6; 포트폴리오 탭 &#x2192; "HTML로 저장" &#x2192; 나중에 "불러오기"로 이어쓰기</li>
+        <li><b>활동지 HTML 저장:</b> &#x1F4DD; 활동지 탭 &#x2192; "HTML로 저장" &#x2192; 다음 수업에 불러와 이어 작성</li>
+        <li><b>PDF 인쇄:</b> 각 탭의 "인쇄/PDF" 버튼 &#x2192; 브라우저 인쇄 창에서 "PDF로 저장" 선택</li></ul>
+      </div>
+      <div class="ms"><h3>&#x1F5FA;&#xFE0F; 탐구 네트워크 지도</h3><p>25개 카드가 과목별 허브를 중심으로 연결됩니다. <b>카드 노드를 클릭하면 해당 탐구 카드로 이동</b>합니다. 마우스를 올리면 카드 제목과 "클릭해서 탐구하기" 안내가 표시됩니다.</p></div>
+    </div>
+    <div class="msec" id="mtab-student">
+      <div class="ms"><h3>&#x1F680; 이렇게 사용해요!</h3>
+        <ol><li>&#x1F4DA; <b>탐구 카드</b> 탭에서 마음에 드는 카드를 클릭해보세요.</li>
+        <li>영어가 어려워도 괜찮아요! <b>노란 하이라이트 단어</b>에 마우스를 올리면 뜻이 나와요.</li>
+        <li>단락마다 한국어 번역이 함께 있어요. 펼쳐서 읽어보세요.</li>
+        <li>탐구 주제를 읽고, 아래 &#x1F3C6; <b>메모 저장</b>에 내 생각을 적어보세요.</li>
+        <li>&#x1F3C6; 포트폴리오 탭에서 내가 저장한 모든 탐구를 한눈에 볼 수 있어요.</li></ol>
+      </div>
+      <div class="ms"><h3>&#x1F3AE; 재미있는 기능들</h3>
+        <ul><li>&#x1F5FA;&#xFE0F; <b>탐구 지도:</b> 노드를 클릭하면 카드로 바로 이동!</li>
+        <li>&#x2694;&#xFE0F; <b>제시문 대결:</b> 두 작가 중 누가 더 설득력 있는지 투표하고 내 논거 적기</li>
+        <li>&#x1F9E9; <b>조합기:</b> 주사위를 굴려서 예상치 못한 탐구 주제 만들기</li>
+        <li>&#x1F4CA; <b>시뮬레이터:</b> 슬라이더로 숫자를 바꿔가며 그래프 변화 보기</li>
+        <li>&#x1F4DD; <b>활동지:</b> 제시문별 활동지 작성 &#x2192; HTML 저장 &#x2192; 선생님께 제출</li></ul>
+        <div class="tip">&#x1F4A1; <b>세특 꿀팁:</b> 탐구 카드에서 메모를 저장하고, 포트폴리오에서 "HTML 저장"하면 탐구 기록을 보관할 수 있어요!</div>
+      </div>
+      <div class="ms"><h3>&#x1F4BE; 내 작업 저장하기</h3>
+        <ul><li>각 탐구 카드 아래 &#x1F4DD; <b>메모 저장</b> 버튼으로 기록</li>
+        <li>&#x1F4DD; <b>활동지</b> 탭에서 작성 &#x2192; "HTML로 저장"으로 파일 보관</li>
+        <li>나중에 "불러오기"로 이어서 작성 가능!</li>
+        <li>"인쇄/PDF 저장"으로 선생님께 제출</li></ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<header>
+  <div class="logo-mark" onclick="goHome()">&#x2736;</div>
+  <div class="hdr-title" onclick="goHome()">모두의 영어로 탐구하기</div>
+  <div class="hdr-right">
+    <button id="backBtn" onclick="goHome()">&#x2190; 목록으로</button>
+    <button class="manual-btn" onclick="openManual()">&#x1F4D6; 사용 설명서</button>
+  </div>
+</header>
+
+<div id="home">
+  <div class="hero">
+    <div class="hero-badge"><span>&#x2736;</span> English Inquiry &#xD7; Korean Curriculum</div>
+    <h1>모두의<br><em>영어로 탐구하기</em></h1>
+    <div class="sign-wrap">
+      <svg id="signSvg" viewBox="0 0 290 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="sg" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#F5C842"/><stop offset="50%" stop-color="#fff"/><stop offset="100%" stop-color="#F5C842"/></linearGradient>
+          <filter id="gl"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          <path id="sp" d="M6 27 Q36 7 66 21 Q96 35 126 17 Q156 3 186 19 Q216 34 246 15 Q268 5 284 17"/>
+        </defs>
+        <path d="M6 27 Q36 7 66 21 Q96 35 126 17 Q156 3 186 19 Q216 34 246 15 Q268 5 284 17" stroke="rgba(245,200,66,.1)" stroke-width="1" fill="none"/>
+        <text font-family="Caveat,cursive" font-size="18" font-weight="700" fill="url(#sg)" filter="url(#gl)">
+          <textPath href="#sp" startOffset="0%"><tspan id="signTxt"></tspan></textPath>
+        </text>
+        <circle id="signDot" r="3" fill="#F5C842" filter="url(#gl)" opacity="0">
+          <animateMotion id="signAnim" dur="2.3s" fill="freeze" begin="indefinite"><mpath href="#sp"/></animateMotion>
+        </circle>
+      </svg>
+    </div>
+    <p class="hero-desc">영화&#183;소설&#183;연설문 속 영어 한 단락에서 <b>탐구의 씨앗</b>을 발견하세요.<br>영어를 몰라도 괜찮아요 &#8212; 번역과 핵심 단어 해설이 함께해요.</p>
+    <div class="hero-stats">
+      <div><div class="stat-n">25</div><div class="stat-l">탐구 카드</div></div>
+      <div><div class="stat-n">8+</div><div class="stat-l">연결 과목</div></div>
+      <div><div class="stat-n">100+</div><div class="stat-l">탐구 질문</div></div>
+    </div>
+  </div>
+
+  <div class="home-nav">
+    <button class="hnav active" onclick="showSec('cards',this)">&#x1F4DA; 탐구 카드</button>
+    <button class="hnav" onclick="showSec('network',this)">&#x1F5FA;&#xFE0F; 탐구 지도</button>
+    <button class="hnav" onclick="showSec('battle',this)">&#x2694;&#xFE0F; 제시문 대결</button>
+    <button class="hnav" onclick="showSec('combo',this)">&#x1F9E9; 조합기</button>
+    <button class="hnav" onclick="showSec('sim',this)">&#x1F4CA; 시뮬레이터</button>
+    <button class="hnav" onclick="showSec('portfolio',this)">&#x1F3C6; 포트폴리오</button>
+    <button class="hnav" onclick="showSec('activity',this)">&#x1F4DD; 활동지</button>
+  </div>
+
+  <div class="home-sec active" id="sec-cards">
+    <div class="filter-bar">
+      <button class="fb on" onclick="fc('all',this)">전체</button>
+      <button class="fb" onclick="fc('movie',this)">&#x1F3AC; 영화</button>
+      <button class="fb" onclick="fc('novel',this)">&#x1F4DA; 소설</button>
+      <button class="fb" onclick="fc('speech',this)">&#x1F3A4; 연설</button>
+      <button class="fb" onclick="fc('math',this)">&#x1F4D0; 수학</button>
+      <button class="fb" onclick="fc('science',this)">&#x1F52C; 과학</button>
+      <button class="fb" onclick="fc('social',this)">&#x1F30D; 사회</button>
+      <button class="fb" onclick="fc('ethics',this)">&#x2696;&#xFE0F; 윤리</button>
+      <button class="fb" onclick="fc('economy',this)">&#x1F4B9; 경제</button>
+    </div>
+    <div class="grid" id="cg"></div>
+  </div>
+
+  <div class="home-sec" id="sec-network">
+    <div class="feat-hdr"><h2>&#x1F5FA;&#xFE0F; 탐구 여정 네트워크 지도</h2><p>카드 노드를 클릭하면 해당 탐구 카드로 이동합니다. 마우스를 올리면 카드 정보가 표시됩니다.</p></div>
+    <div class="net-legend">
+      <div class="net-leg"><div class="net-leg-dot" style="background:#9B7FFF"></div>수학</div>
+      <div class="net-leg"><div class="net-leg-dot" style="background:#6BDA8A"></div>과학</div>
+      <div class="net-leg"><div class="net-leg-dot" style="background:#FF7096"></div>사회</div>
+      <div class="net-leg"><div class="net-leg-dot" style="background:#F5C842"></div>윤리</div>
+      <div class="net-leg"><div class="net-leg-dot" style="background:#60C3FF"></div>통계</div>
+      <div class="net-leg"><div class="net-leg-dot" style="background:#FFB347"></div>경제</div>
+    </div>
+    <div class="net-wrap"><canvas id="netCanvas" height="560"></canvas></div>
+  </div>
+
+  <div class="home-sec" id="sec-battle">
+    <div class="feat-hdr"><h2>&#x2694;&#xFE0F; 제시문 대결</h2><p>두 작가의 주장을 맞대결! 어느 쪽이 더 설득력 있는지 투표하고 논거를 작성하세요.</p></div>
+    <div class="battle-wrap"><div class="battle-pick" id="battlePairs"></div><div id="battleArena"></div></div>
+  </div>
+
+  <div class="home-sec" id="sec-combo">
+    <div class="feat-hdr"><h2>&#x1F9E9; 탐구 주제 조합기</h2><p>제시문 &#xD7; 수학 개념 &#xD7; 사회 현상을 랜덤 조합 &#8212; 예상치 못한 연결에서 탐구 아이디어가 탄생해요!</p></div>
+    <div class="combo-wrap">
+      <div class="combo-slots">
+        <div class="slot" id="slotA"><div class="slot-icon">&#x1F4D6;</div><div class="slot-lbl" style="color:var(--gold)">영어 제시문</div><div class="slot-val" id="slotAv">버튼을 눌러<br>조합하세요!</div></div>
+        <div class="slot" id="slotB"><div class="slot-icon">&#x1F4D0;</div><div class="slot-lbl" style="color:var(--violet)">수학 개념</div><div class="slot-val" id="slotBv">&#xD7;</div></div>
+        <div class="slot" id="slotC"><div class="slot-icon">&#x1F30D;</div><div class="slot-lbl" style="color:var(--teal)">사회 현상</div><div class="slot-val" id="slotCv">&#xD7;</div></div>
+      </div>
+      <button class="combo-btn" onclick="rollCombo()">&#x1F3B2; 조합 굴리기!</button>
+      <div class="combo-result" id="comboResult">
+        <div class="cr-title" id="crTitle"></div><div class="cr-idea" id="crIdea"></div><div class="cr-steps" id="crSteps"></div>
+      </div>
+      <div class="combo-hist" id="comboHist"></div>
+    </div>
+  </div>
+
+  <div class="home-sec" id="sec-sim">
+    <div class="feat-hdr"><h2>&#x1F4CA; 데이터 시뮬레이터</h2><p>원문 속 수치를 슬라이더로 바꿔보며 그래프 변화를 실시간으로 확인하세요.</p></div>
+    <div class="sim-wrap">
+      <div class="sim-pick" id="simPick"></div>
+      <div class="sim-box">
+        <h3 id="simTitle">시뮬레이션을 선택해주세요</h3>
+        <p class="sim-desc" id="simDesc"></p>
+        <div id="simSliders"></div>
+        <canvas id="simCanvas" height="200"></canvas>
+        <div class="sim-insight" id="simInsight" style="display:none"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="home-sec" id="sec-portfolio">
+    <div class="feat-hdr"><h2>&#x1F3C6; 나의 탐구 포트폴리오</h2><p>탐구 카드에서 저장한 메모가 여기에 모입니다. HTML로 저장&#183;불러오기&#183;이어쓰기가 가능합니다.</p></div>
+    <div class="pf-wrap">
+      <div class="pf-stats" id="pfStats"></div>
+      <div class="action-bar">
+        <button class="abtn abtn-print" onclick="printPF()">&#x1F5A8;&#xFE0F; 인쇄/PDF</button>
+        <button class="abtn abtn-html" onclick="saveHtmlPF()">&#x1F4BE; HTML로 저장</button>
+        <button class="abtn abtn-load" onclick="document.getElementById('pfFile').click()">&#x1F4C2; 불러오기</button>
+        <button class="abtn abtn-clear" onclick="clearPF()">&#x1F5D1;&#xFE0F; 전체 삭제</button>
+      </div>
+      <input type="file" id="pfFile" accept=".html" style="display:none" onchange="readPFHtml(this)">
+      <div class="pf-entries" id="pfEntries"></div>
+    </div>
+  </div>
+
+  <div class="home-sec" id="sec-activity">
+    <div class="feat-hdr"><h2>&#x1F4DD; 탐구 활동지</h2><p>제시문을 선택하고 활동지를 작성하세요. HTML로 저장&#183;불러오기&#183;이어쓰기 가능합니다.</p></div>
+    <div class="act-wrap">
+      <div class="act-top">
+        <select class="act-select" id="actSelect" onchange="loadActSheet()"></select>
+        <button class="abtn abtn-green" onclick="saveActHtml()">&#x1F4BE; HTML로 저장</button>
+        <button class="abtn abtn-load" onclick="document.getElementById('actFile').click()">&#x1F4C2; 불러오기</button>
+        <button class="abtn abtn-print" onclick="printAct()">&#x1F5A8;&#xFE0F; 인쇄/PDF</button>
+      </div>
+      <input type="file" id="actFile" accept=".html" style="display:none" onchange="readActHtml(this)">
+      <div id="actSheet"></div>
+    </div>
+  </div>
+</div>
+
+<div id="topicPage"></div>
+
+<script>
+// STARS
+const SE=document.getElementById('stars');
+for(let i=0;i<80;i++){const s=document.createElement('div');s.className='star';const z=Math.random()*2.5+.5;s.style.cssText=`width:${z}px;height:${z}px;left:${Math.random()*100}%;top:${Math.random()*100}%;--d:${2+Math.random()*4}s;--delay:${Math.random()*4}s`;SE.appendChild(s);}
+
+// SIGN
+const SIGN='Copyright@All Teachers';
+let si=0,st2;
+function aSign(){clearTimeout(st2);const dot=document.getElementById('signDot'),txt=document.getElementById('signTxt'),mo=document.getElementById('signAnim');dot.setAttribute('opacity','1');mo.beginElement();si=0;txt.textContent='';function t(){if(si<=SIGN.length){txt.textContent=SIGN.slice(0,si++);st2=setTimeout(t,72);}else{setTimeout(()=>dot.setAttribute('opacity','0'),700);setTimeout(()=>{si=0;txt.textContent='';aSign();},5000);}}t();}
+window.addEventListener('load',()=>setTimeout(aSign,500));
+
+// TOOLTIP
+const tipEl=document.getElementById('tip');
+document.addEventListener('mousemove',e=>{tipEl.style.left=(e.clientX+13)+'px';tipEl.style.top=(e.clientY-8)+'px';});
+function bindMark(){document.querySelectorAll('mark[data-t]').forEach(m=>{m.addEventListener('mouseenter',()=>{tipEl.textContent=m.dataset.t;tipEl.style.opacity='1';});m.addEventListener('mouseleave',()=>tipEl.style.opacity='0');});}
+
+// MANUAL
+function openManual(){document.getElementById('manualModal').style.display='flex';}
+function closeManual(){document.getElementById('manualModal').style.display='none';}
+function switchMtab(id,btn){document.querySelectorAll('.mtab').forEach(b=>b.classList.remove('on'));document.querySelectorAll('.msec').forEach(s=>s.classList.remove('on'));btn.classList.add('on');document.getElementById('mtab-'+id).classList.add('on');}
+
+// SECTION NAV
+function showSec(id,btn){
+  document.querySelectorAll('.home-sec').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.hnav').forEach(b=>b.classList.remove('active'));
+  document.getElementById('sec-'+id).classList.add('active');
+  btn.classList.add('active');
+  if(id==='network')setTimeout(initNetwork,80);
+  if(id==='battle')initBattle();
+  if(id==='combo'){}
+  if(id==='sim')initSim();
+  if(id==='portfolio')renderPF();
+  if(id==='activity')initActivity();
+}
+
+// CHAR SVG
+function charSVG(type,color,sz){sz=sz||100;
+  const c={
+    astronaut:`<svg width="${sz}" height="${sz}" viewBox="0 0 100 100" style="animation:float 3s ease-in-out infinite"><ellipse cx="50" cy="64" rx="24" ry="26" fill="${color}" opacity=".88"/><ellipse cx="50" cy="34" rx="19" ry="19" fill="${color}"/><ellipse cx="50" cy="34" rx="13" ry="13" fill="#1a1e35" opacity=".85"/><circle cx="45.5" cy="31" r="2.5" fill="#60C3FF" opacity=".9"/><circle cx="54.5" cy="31" r="2.5" fill="#60C3FF" opacity=".9"/><rect x="26" y="57" width="9" height="18" rx="4.5" fill="${color}" opacity=".8"/><rect x="65" y="57" width="9" height="18" rx="4.5" fill="${color}" opacity=".8"/></svg>`,
+    prince:`<svg width="${sz}" height="${sz}" viewBox="0 0 100 100" style="animation:float 3s ease-in-out infinite .5s"><ellipse cx="50" cy="72" rx="17" ry="24" fill="${color}" opacity=".88"/><circle cx="50" cy="38" r="17" fill="#FFD5A8"/><ellipse cx="43" cy="37" rx="2.8" ry="2" fill="#333"/><ellipse cx="57" cy="37" rx="2.8" ry="2" fill="#333"/><path d="M45 46 Q50 51 55 46" stroke="#cc7" stroke-width="1.3" fill="none"/><ellipse cx="50" cy="20" rx="19" ry="6" fill="${color}"/><polygon points="37,16 50,4 63,16" fill="${color}"/><circle cx="50" cy="6" r="3.5" fill="#fff" opacity=".9"/></svg>`,
+    speaker:`<svg width="${sz}" height="${sz}" viewBox="0 0 100 100" style="animation:float 3s ease-in-out infinite 1s"><rect x="32" y="48" width="36" height="42" rx="7" fill="${color}" opacity=".88"/><circle cx="50" cy="36" r="17" fill="#FFD5A8"/><ellipse cx="43" cy="35" rx="3" ry="2.2" fill="#333"/><ellipse cx="57" cy="35" rx="3" ry="2.2" fill="#333"/><path d="M44 44 Q50 49 56 44" stroke="#c87" stroke-width="1.3" fill="none"/><rect x="20" y="52" width="10" height="26" rx="5" fill="${color}" opacity=".8"/><rect x="70" y="52" width="10" height="26" rx="5" fill="${color}" opacity=".8"/></svg>`,
+    scientist:`<svg width="${sz}" height="${sz}" viewBox="0 0 100 100" style="animation:float 3s ease-in-out infinite .2s"><rect x="30" y="48" width="40" height="43" rx="7" fill="#fff" opacity=".85"/><rect x="30" y="48" width="40" height="43" rx="7" fill="${color}" opacity=".25"/><circle cx="50" cy="36" r="17" fill="#FFD5A8"/><ellipse cx="43" cy="35" rx="4.5" ry="3.5" fill="none" stroke="#333" stroke-width="1.4"/><ellipse cx="57" cy="35" rx="4.5" ry="3.5" fill="none" stroke="#333" stroke-width="1.4"/><ellipse cx="43" cy="35" rx="2.8" ry="2.2" fill="#333"/><ellipse cx="57" cy="35" rx="2.8" ry="2.2" fill="#333"/><line x1="47.5" y1="35" x2="52.5" y2="35" stroke="#333" stroke-width="1.3"/></svg>`,
+    reader:`<svg width="${sz}" height="${sz}" viewBox="0 0 100 100" style="animation:float 3.5s ease-in-out infinite"><rect x="28" y="50" width="44" height="40" rx="7" fill="${color}" opacity=".85"/><circle cx="50" cy="36" r="17" fill="#FFD5A8"/><ellipse cx="43" cy="35" rx="2.8" ry="2" fill="#222"/><ellipse cx="57" cy="35" rx="2.8" ry="2" fill="#222"/><rect x="30" y="54" width="40" height="26" rx="4" fill="rgba(255,255,255,.18)"/><line x1="34" y1="60" x2="66" y2="60" stroke="rgba(255,255,255,.4)" stroke-width="1.2"/><line x1="34" y1="65" x2="66" y2="65" stroke="rgba(255,255,255,.3)" stroke-width="1.2"/><line x1="34" y1="70" x2="60" y2="70" stroke="rgba(255,255,255,.3)" stroke-width="1.2"/></svg>`,
+    thinker:`<svg width="${sz}" height="${sz}" viewBox="0 0 100 100" style="animation:float 4s ease-in-out infinite .7s"><rect x="30" y="50" width="40" height="40" rx="7" fill="${color}" opacity=".85"/><circle cx="50" cy="36" r="17" fill="#FFD5A8"/><ellipse cx="43" cy="35" rx="2.8" ry="2" fill="#333"/><ellipse cx="57" cy="35" rx="2.8" ry="2" fill="#333"/><circle cx="66" cy="14" r="5" fill="${color}" opacity=".55"/><circle cx="74" cy="22" r="3.5" fill="${color}" opacity=".4"/><circle cx="78" cy="32" r="2.5" fill="${color}" opacity=".3"/></svg>`
+  };
+  return c[type]||c.speaker;
+}
+
+// TOPIC DATA
+const T=[
+{id:'interstellar',type:['movie'],subj:['math','science'],color:'#9B7FFF',src:'영화 인터스텔라(2014)',ttl:'자원의 끝, 수열로 읽다',q:'"We are not meant to save the world. We are meant to leave it."',tags:[{t:'수학I',c:'#9B7FFF'},{t:'지구과학',c:'#4DD9C0'}],charType:'astronaut',
+intro:'인터스텔라에서 인류는 지구 자원이 고갈되어 가는 상황에 처해 있습니다. 브랜드 교수의 이 문장들은 지수적 감소와 자원 가채연수라는 수학·과학적 현실을 압축한 언어입니다.',
+passages:[{lbl:'출발의 이유 — 자원 고갈의 수학',
+en:'<p>"We are not <mark data-t="운명지어진">meant</mark> to save the world. We are meant to <mark data-t="떠나다">leave</mark> it."</p><p>"Every <mark data-t="작물">crop</mark> we grow brings with it a new <mark data-t="병원균">pathogen</mark>. The <mark data-t="역병">blight</mark> is going to take the wheat next year."</p>',
+ko:'<p>"우리는 세계를 구하도록 운명지어진 것이 아닙니다. 우리는 떠나도록 운명지어진 거예요."</p><p>"우리가 키우는 모든 작물에는 새로운 병균이 따라옵니다. 역병은 내년에 밀도 쓸어갈 거예요."</p>',
+vocab:['meant to(~하도록 운명지어진)','blight(역병)','pathogen(병원균)'],
+notice:'<b>탐구 실마리:</b> "every last kernel"은 수열의 극한이나 지수적 감소 모델을 암시합니다. 등비수열 aₙ=a₁·rⁿ⁻¹로 자원 감소를 모델링해보세요.'},
+{lbl:'시간 팽창 — 비율과 함수',
+en:'<p>"Every hour on that <mark data-t="행성">planet</mark> is seven years back on Earth."</p><p>"Our crew is <mark data-t="희생하다">sacrificing</mark> their old age to give our <mark data-t="종">species</mark> a chance."</p>',
+ko:'<p>"저 행성에서의 한 시간은 지구의 7년입니다."</p><p>"우리 승무원들은 인류에게 기회를 주기 위해 자신의 노년을 희생하고 있어요."</p>',
+vocab:['sacrifice(희생하다)','species(종)'],
+notice:'<b>탐구 실마리:</b> T_지구 = 7×365×24×t_행성. 왕복 여행 시 나이 차이를 계산해보세요.'}],
+inqs:[{icon:'📉',sub:'수학I — 수열과 급수',cur:'2022개정',color:'#9B7FFF',q:'옥수수 생산량이 매년 12% 감소할 때 몇 년 후 절반이 되나?',why:'"every last kernel"은 공비 0.88인 등비수열의 극한 문제입니다.',how:'aₙ=a₁×0.88ⁿ⁻¹ → aₙ=a₁/2 → log 활용 → FAO 실제 데이터와 비교'},
+{icon:'⏱️',sub:'수학II — 지수함수',cur:'2022개정',color:'#F5C842',q:'1시간=7년 비율로 왕복 여행 시 나이 차이 계산',why:'선형 함수 T=7×365×24×t에서 기울기·절편의 의미를 탐구합니다.',how:'t=체류 시간(시간), T=지구 경과 시간 → 그래프 → 왕복 시나리오 계산'}],
+thinks:['석유 가채연수가 50년이고 소비가 연 2% 증가한다면 실제 고갈 시점은?','T=7×365×24×t 그래프를 그리고 2시간 체류 시 지구와의 나이 차이를 계산하세요.']},
+
+{id:'littleprince',type:['novel'],subj:['ethics','math'],color:'#F5C842',src:'소설 어린 왕자(1943)',ttl:'본질은 눈에 보이지 않는다',q:'"What is essential is invisible to the eye."',tags:[{t:'윤리',c:'#F5C842'},{t:'통계',c:'#9B7FFF'}],charType:'prince',
+intro:'어린 왕자가 여우에게 배우는 길들임과 본질의 이야기. 이 문장에는 인식론, 조건부 확률, 매몰비용이 숨어 있습니다.',
+passages:[{lbl:'눈에 보이지 않는 본질',
+en:'<p>"It is only with the <mark data-t="마음">heart</mark> that one can see rightly; what is <mark data-t="본질적인">essential</mark> is <mark data-t="눈에 보이지 않는">invisible</mark> to the eye."</p><p>"It is the time you have <mark data-t="쏟은">wasted</mark> for your rose that makes your rose so important."</p>',
+ko:'<p>"마음으로만 올바르게 볼 수 있어. 본질적인 것은 눈에 보이지 않아."</p><p>"네 장미를 그토록 소중하게 만드는 건 네가 장미를 위해 쏟은 시간이야."</p>',
+vocab:['essential(본질적인)','invisible(보이지 않는)','wasted(쏟은)'],
+notice:'<b>탐구 실마리:</b> "눈에 보이지 않는 것"을 통계로 어떻게 측정할 수 있을까요?'},
+{lbl:'길들임 — 관계의 수학',
+en:'<p>"But if you <mark data-t="길들이다">tame</mark> me, then we shall need each other. To me, you will be <mark data-t="유일한">unique</mark> in all the world."</p><p>"You become <mark data-t="책임이 있는">responsible</mark>, forever, for what you have tamed."</p>',
+ko:'<p>"하지만 네가 나를 길들인다면 우리는 서로가 필요하게 돼. 너는 나에게 이 세상에서 유일한 존재가 되는 거야."</p><p>"네가 길들인 것에 대해 영원히 책임을 져야 해."</p>',
+vocab:['tame(길들이다)','unique(유일한)','responsible(책임이 있는)'],
+notice:'<b>탐구 실마리:</b> "백만 명 중 하나"는 조건부 확률 P(유일함|길들임)의 구조와 정확히 일치합니다.'}],
+inqs:[{icon:'📊',sub:'수학 — 확률과 통계',cur:'2022개정',color:'#9B7FFF',q:'"백만 명 중 하나"의 확률 — 길들임 전후 조건부 확률',why:'"백만 명 중 하나"는 P=1/1,000,000이지만 길들임 후 P=1로 바뀝니다.',how:'P(유일함) 설정 → P(유일함|길들임)=1 분석 → 베이즈 정리 연결'},
+{icon:'⚖️',sub:'생활과 윤리',cur:'2022개정',color:'#F5C842',q:'"책임"의 의미 — 칸트의 의무론으로 읽기',why:'"You are responsible for your rose"는 자발적 관계에서 오는 의무를 말합니다.',how:'칸트 정언명령과 어린왕자 비교 → 공리주의와 대조'}],
+thinks:['백만 명 중 하나를 확률로 표현하면 1/1,000,000. 우리 반 40명 중 단짝이 생길 확률은?','SNS 팔로워 1,000명과 진정한 친구 1명의 차이를 어린왕자 관점에서 설명해보세요.']},
+
+{id:'jobs',type:['speech'],subj:['math','social'],color:'#4DD9C0',src:'스티브 잡스 스탠퍼드 연설(2005)',ttl:'점들을 연결하라',q:'"You can not connect the dots looking forward; only looking backward."',tags:[{t:'통계',c:'#4DD9C0'},{t:'경제',c:'#F5C842'}],charType:'speaker',
+intro:'점들의 연결, 죽음, Stay Hungry — 이 연설에는 상관관계, 기회비용, 사회 변화 S곡선이 숨어 있습니다.',
+passages:[{lbl:'점들의 연결 — 인과관계의 방향성',
+en:'<p>"You can not <mark data-t="연결하다">connect</mark> the dots looking forward; you can only connect them looking <mark data-t="뒤를 돌아보며">backward</mark>. So you have to <mark data-t="신뢰하다">trust</mark> that the dots will somehow connect in your future."</p>',
+ko:'<p>"앞을 보고 점들을 연결할 수는 없어요. 뒤를 돌아봐야만 연결할 수 있죠. 그러니 그 점들이 미래에 연결될 것이라고 믿어야 합니다."</p>',
+vocab:['connect the dots(점 연결)','trust(신뢰)'],
+notice:'<b>탐구 실마리:</b> "점 연결"은 통계의 상관관계(correlation)와 인과관계(causation)의 차이를 완벽하게 비유합니다.'}],
+inqs:[{icon:'📈',sub:'수학 — 확률과 통계',cur:'2022개정',color:'#4DD9C0',q:'"점 연결" — 상관관계 vs 인과관계',why:'"앞을 보고는 연결할 수 없다"는 상관관계와 인과관계의 핵심 차이입니다.',how:'상관계수 정의 → 상관↔인과 혼동 반례 3가지 → 실험 설계'}],
+thinks:['상관계수 r=0.9라면 인과관계가 있다고 할 수 있나요? 반례를 찾아보세요.','기회비용 관점에서 지금 이 탐구에 1시간을 쓰는 것의 비용과 이익은?']},
+
+{id:'martian',type:['movie'],subj:['math','science'],color:'#FF7096',src:'영화 마션(2015)',ttl:'과학으로 살아남기',q:'"I am gonna have to science the sh*t out of this."',tags:[{t:'수학',c:'#9B7FFF'},{t:'화학',c:'#4DD9C0'}],charType:'scientist',
+intro:'마크 와트니는 화성에 혼자 남겨졌습니다. 300일치 식량으로 1,425일을 버텨야 합니다. 이 영화 전체는 수학·화학·물리학의 실전 문제 풀이입니다.',
+passages:[{lbl:'생존의 수학 — 칼로리 계산',
+en:'<p>"I have food for 300 days. That needs to stretch to 1,425 days. I need to grow 1,125 days worth of food."</p>',
+ko:'<p>"나는 300일치 식량이 있어. 1,425일까지 늘려야 해. 1,125일치 식량을 더 키워야 한다는 뜻이야."</p>',
+vocab:['stretch(늘리다)','worth(가치)'],
+notice:'<b>탐구 실마리:</b> "300일 → 1,425일"은 재배 면적·칼로리·성장 주기를 고려한 연립방정식·선형계획 문제입니다.'}],
+inqs:[{icon:'🥔',sub:'수학 — 연립방정식·최적화',cur:'2022개정',color:'#9B7FFF',q:'감자 재배로 1,425일을 생존하려면 몇 m2가 필요한가?',why:'"126m2로는 부족하다"에서 필요 면적을 연립방정식으로 구합니다.',how:'변수 설정 → 1일 2,000kcal, 감자 77kcal/개, m2당 월 6개 → 연립방정식 풀기'}],
+thinks:['재배 면적 126m2, 1일 1,500kcal로 줄이면 몇 일을 버틸 수 있을까요?','O2 농도 30% 이하 조건을 부등식으로 설계해보세요.']},
+
+{id:'obama',type:['speech'],subj:['social','math'],color:'#60C3FF',src:'버락 오바마 취임 연설(2009)',ttl:'변화는 기다리는 자에게 오지 않는다',q:'"We are the change that we seek."',tags:[{t:'사회',c:'#60C3FF'},{t:'통계',c:'#9B7FFF'}],charType:'speaker',
+intro:'2009년 1월, 금융위기의 한복판에서 한 연설. 집합행동 문제, 임계질량, 경기변동이 문장 곳곳에 녹아 있습니다.',
+passages:[{lbl:'집합행동의 딜레마',
+en:'<p>"Change will not come if we <mark data-t="기다리다">wait</mark> for some other person or some other time. We are the ones we\'ve been waiting for. We are the <mark data-t="변화">change</mark> that we seek."</p>',
+ko:'<p>"변화는 다른 누군가를 기다린다면 오지 않을 것입니다. 우리가 바로 우리가 기다려온 사람들입니다. 우리가 바로 우리가 추구하는 변화입니다."</p>',
+vocab:['seek(추구하다)','responsibility(책임)'],
+notice:'<b>탐구 실마리:</b> "Change will not come if we wait"는 집합행동 문제(무임승차)의 핵심입니다.'}],
+inqs:[{icon:'🗳️',sub:'정치와 법 / 사회',cur:'2022개정',color:'#60C3FF',q:'"집합행동 문제" — 죄수의 딜레마로 모델링',why:'"Change will not come if we wait"는 무임승차 문제의 전형입니다.',how:'죄수의 딜레마 매트릭스 작성 → 내쉬 균형 → 협력 조건 분석'}],
+thinks:['우리 반 40명 중 몇 명이 규칙을 지키기로 결심해야 반 분위기가 바뀔까요?','2008년 금융위기 실업률 데이터를 찾아 연설 날짜(2009.1.20)를 그래프에 표시해보세요.']},
+
+{id:'1984',type:['novel'],subj:['social','ethics'],color:'#FF7096',src:'소설 1984 — 조지 오웰(1949)',ttl:'과거를 지배하는 자가 미래를 지배한다',q:'"Who controls the past controls the future."',tags:[{t:'사회',c:'#FF7096'},{t:'윤리',c:'#F5C842'}],charType:'reader',
+intro:'조지 오웰의 1984는 전체주의 사회를 그린 소설입니다. 정보의 비대칭, 권력과 통제, 프로파간다의 구조가 숨어 있습니다.',
+passages:[{lbl:'과거·현재·미래의 통제 구조',
+en:'<p>"Who <mark data-t="통제하다">controls</mark> the past controls the future: who controls the present controls the past."</p><p>"WAR IS PEACE. FREEDOM IS SLAVERY. IGNORANCE IS STRENGTH."</p>',
+ko:'<p>"과거를 지배하는 자가 미래를 지배한다. 현재를 지배하는 자가 과거를 지배한다."</p><p>"전쟁은 평화다. 자유는 예속이다. 무지는 힘이다."</p>',
+vocab:['controls(통제하다)','ignorance(무지)'],
+notice:'<b>탐구 실마리:</b> 과거 데이터 통제가 AI 편향 문제에 어떻게 연결되는지 탐구해보세요.'}],
+inqs:[{icon:'🧠',sub:'인공지능 수학',cur:'2022개정',color:'#9B7FFF',q:'과거 데이터 조작이 AI 예측에 미치는 영향',why:'"과거를 지배하는 자가 미래를 지배한다"는 AI 훈련 데이터 편향 문제에 그대로 적용됩니다.',how:'분류 모델 시뮬레이션 → 훈련 데이터 변경 → 예측 변화 관찰'}],
+thinks:['오웰의 "과거 통제→미래 통제" 구조를 현대 검색 알고리즘에 적용하면 어떤 문제가 보이나요?']},
+
+{id:'hamlet',type:['novel'],subj:['ethics','math'],color:'#6BDA8A',src:'연극 햄릿 — 셰익스피어(1601)',ttl:'존재냐 비존재냐',q:'"To be, or not to be, that is the question."',tags:[{t:'윤리',c:'#6BDA8A'},{t:'수학',c:'#9B7FFF'}],charType:'thinker',
+intro:'햄릿의 독백은 이진 선택 구조, 기대효용 이론, 의사결정 나무로 읽힐 수 있는 철학적·수학적 텍스트입니다.',
+passages:[{lbl:'존재와 선택 — 이진 의사결정',
+en:'<p>"To be, or not to be, that is the question: Whether \'tis <mark data-t="더 고귀한">nobler</mark> in the mind to <mark data-t="견디다">suffer</mark> the slings and arrows of <mark data-t="터무니없는">outrageous</mark> fortune, or to take arms against a sea of troubles."</p>',
+ko:'<p>"존재냐 비존재냐, 그것이 문제로다. 터무니없는 운명의 돌팔매와 화살을 견뎌내는 것이 더 고귀한가, 아니면 고통의 바다에 맞서 싸워 끝내는 것이 더 고귀한가."</p>',
+vocab:['nobler(더 고귀한)','suffer(견디다)','outrageous(터무니없는)'],
+notice:'<b>탐구 실마리:</b> "To be or not to be"는 이진 선택(binary choice)의 완벽한 예입니다. 기대효용 이론으로 모델링해보세요.'}],
+inqs:[{icon:'🎲',sub:'수학 — 확률과 기대값',cur:'2022개정',color:'#6BDA8A',q:'햄릿의 딜레마를 기대효용 이론으로 모델링하라',why:'"행동한다/하지 않는다"의 이진 선택에서 각 결과 확률을 추정합니다.',how:'선택지 A(행동), B(비행동) → 결과 확률 할당 → E[U]=Σp_i×u_i 계산'}],
+thinks:['"To be or not to be"를 의사결정 나무로 그려보세요.','기대효용 이론은 "합리적 인간"을 전제합니다. 햄릿의 행동은 이 이론과 일치할까요?']},
+
+{id:'gatsby',type:['novel'],subj:['social','math'],color:'#FF7096',src:'소설 위대한 개츠비(1925)',ttl:'녹색 불빛을 향해',q:'"So we beat on, boats against the current."',tags:[{t:'사회',c:'#FF7096'},{t:'수학',c:'#4DD9C0'}],charType:'reader',
+intro:'소설의 마지막 문장. 물살을 거스르는 배처럼 과거를 붙잡으려는 욕망 — 벡터 합성, 불평등 지수, 아메리칸드림의 허구성을 탐구하게 합니다.',
+passages:[{lbl:'과거로 흐르는 물결 — 벡터와 방향',
+en:'<p>"So we beat on, <mark data-t="배들">boats</mark> against the <mark data-t="조류">current</mark>, borne back ceaselessly into the past."</p><p>"Gatsby believed in the green light, the orgastic future that year by year <mark data-t="멀어지다">recedes</mark> before us."</p>',
+ko:'<p>"그래서 우리는 계속 앞으로 나아간다. 물살을 거스르는 배처럼, 끊임없이 과거로 떠밀리면서."</p><p>"개츠비는 녹색 불빛을 믿었다. 해마다 우리 앞에서 멀어져가는 황홀한 미래를."</p>',
+vocab:['current(조류)','ceaselessly(끊임없이)','recede(멀어지다)'],
+notice:'<b>탐구 실마리:</b> "물살을 거스르는 배"는 벡터 합성(추진력 + 역방향 물살)을 시각화합니다.'}],
+inqs:[{icon:'🚤',sub:'수학 — 기하(벡터)',cur:'2022개정',color:'#4DD9C0',q:'"물살을 거스르는 배" — 벡터 합성으로 실제 이동 방향 계산',why:'배의 추진 벡터 v1과 반대 물살 v2의 합성이 실제 진행 방향입니다.',how:'v1=(3,0), v2=(-2,0) → v1+v2 계산 → 각도 변경하며 합성 벡터 탐구'}],
+thinks:['물살 2m/s, 배 속력 3m/s, 진행 방향 30도일 때 실제 이동 방향은?']},
+
+{id:'darwin',type:['novel'],subj:['science','math'],color:'#6BDA8A',src:'찰스 다윈 종의 기원(1859)',ttl:'강한 자가 아닌 적응한 자',q:'"Not the strongest that survives, but the most adaptable to change."',tags:[{t:'생명과학',c:'#6BDA8A'},{t:'수학',c:'#4DD9C0'}],charType:'scientist',
+intro:'자연선택의 본질을 담은 이 문장. 적응과 생존은 환경 변화율과 개체 적응 속도의 비교 문제입니다.',
+passages:[{lbl:'적자생존 — 환경 변화의 수학',
+en:'<p>"It is not the <mark data-t="가장 강한">strongest</mark> of the species that <mark data-t="살아남다">survives</mark>, nor the most intelligent, but the one most <mark data-t="적응 가능한">adaptable</mark> to change."</p>',
+ko:'<p>"살아남는 종은 가장 강한 종도, 가장 지능이 높은 종도 아닙니다. 변화에 가장 잘 적응하는 종입니다."</p>',
+vocab:['adaptable(적응 가능한)','prevail(살아남다)'],
+notice:'<b>탐구 실마리:</b> dE/dt(환경 변화 속도) > dA/dt(적응 속도)이면 멸종합니다. 이 부등식 조건을 탐구해보세요.'}],
+inqs:[{icon:'📈',sub:'수학II — 미분의 활용',cur:'2022개정',color:'#4DD9C0',q:'환경 변화 속도 vs 적응 속도 — 어느 쪽이 빠른가?',why:'dE/dt > dA/dt일 때 멸종하는 조건을 부등식으로 표현합니다.',how:'기후변화 속도 데이터(IPCC) → 동식물 적응 속도 비교 → 멸종 위기 조건 수식화'},
+{icon:'🦋',sub:'생명과학I — 진화와 자연선택',cur:'2022개정',color:'#6BDA8A',q:'페퍼드 나방 — 자연선택의 확률 모델',why:'흰 나방·검은 나방의 포식 확률 차이로 세대별 비율 변화를 모델링합니다.',how:'포식 확률 설정 → 세대별 비율 계산 → 실제 데이터와 비교'}],
+thinks:['페퍼드 나방: 흰 나방 포식률 70%, 검은 나방 30%일 때 10세대 후 비율은?']},
+
+{id:'curie',type:['speech'],subj:['science','ethics'],color:'#4DD9C0',src:'마리 퀴리 노벨상 연설(1911)',ttl:'발견은 두려움보다 강하다',q:'"Nothing in life is to be feared, only to be understood."',tags:[{t:'화학',c:'#4DD9C0'},{t:'사회',c:'#F5C842'}],charType:'scientist',
+intro:'방사능을 발견한 마리 퀴리. 이 문장들은 과학의 본질(탐구와 이해)과 젠더 불평등 데이터 분석이라는 두 탐구 방향을 동시에 열어줍니다.',
+passages:[{lbl:'두려움과 이해 — 과학의 본질',
+en:'<p>"Nothing in life is to be <mark data-t="두려워해야 할">feared</mark>, only to be <mark data-t="이해되는">understood</mark>. Now is the time to understand more, so that we may <mark data-t="두려워하다">fear</mark> less."</p>',
+ko:'<p>"삶에서 두려워할 것은 없습니다. 다만 이해해야 할 것들이 있을 뿐입니다. 이제 더 많이 이해할 때가 왔습니다."</p>',
+vocab:['understood(이해되는)','curious(호기심 있는)'],
+notice:'<b>탐구 실마리:</b> 퀴리가 발견한 라듐의 반감기 1,600년은 지수 감소 함수 N(t)=N₀×(1/2)^(t/1600)으로 표현됩니다.'}],
+inqs:[{icon:'☢️',sub:'화학II — 방사능',cur:'2022개정',color:'#4DD9C0',q:'방사성 원소 반감기 — 지수 감소 함수 모델링',why:'라듐의 반감기 1,600년은 지수 함수로 완벽히 표현됩니다.',how:'N(t)=N₀×(1/2)^(t/T) 그래프 → I-131(반감기 8일)과 비교 → 의료 활용 탐구'}],
+thinks:['라듐 100g이 1g 미만으로 줄어드는 데 몇 년이 걸릴까요?']},
+
+{id:'king',type:['speech'],subj:['social','ethics'],color:'#F5C842',src:'마틴 루터 킹 나에게는 꿈이(1963)',ttl:'나에게는 꿈이 있습니다',q:'"I have a dream that one day this nation will rise up."',tags:[{t:'사회',c:'#F5C842'},{t:'통계',c:'#4DD9C0'}],charType:'speaker',
+intro:'킹 목사의 연설은 인권 운동의 상징이지만, 사회 불평등 지수, 공정성의 수학적 정의라는 탐구 주제를 열어줍니다.',
+passages:[{lbl:'꿈의 구체성 — 평등의 측정',
+en:'<p>"I have a dream that one day this nation will rise up and live out the true meaning of its <mark data-t="신조">creed</mark>: \'We hold these truths to be self-evident, that all men are created <mark data-t="평등한">equal</mark>.\'"</p><p>"I have a dream that my four little children will one day live in a nation where they will not be judged by the <mark data-t="피부색">color of their skin</mark> but by the content of their <mark data-t="인격">character</mark>."</p>',
+ko:'<p>"나에게는 꿈이 있습니다. 언젠가 이 나라가 일어서서 모든 인간은 평등하게 창조되었다는 신조의 진정한 의미를 실현하는 것입니다."</p><p>"나의 네 아이들이 피부색이 아닌 인격의 내용으로 판단받는 나라에 사는 것입니다."</p>',
+vocab:['creed(신조)','equal(평등한)','character(인격)'],
+notice:'<b>탐구 실마리:</b> "평등"을 어떻게 수치로 측정할까요? 지니계수, 성별 임금 격차가 실제로 평등을 측정하는 도구입니다.'}],
+inqs:[{icon:'📊',sub:'수학 — 확률과 통계',cur:'2022개정',color:'#F5C842',q:'"평등"을 수치로 — 지니계수와 로렌츠 곡선',why:'"모든 사람이 평등하다"는 주장이 실제로 얼마나 실현되고 있는지 통계로 검증합니다.',how:'한국·미국 지니계수 추이 → 로렌츠 곡선 그리기 → 완전 평등(0)~불평등(1) 의미 탐구'}],
+thinks:['한국의 현재 지니계수는 얼마인지 찾아보고, 킹의 꿈이 얼마나 실현되었는지 평가해보세요.']},
+
+{id:'einstein',type:['speech'],subj:['science','math'],color:'#60C3FF',src:'알버트 아인슈타인 인터뷰',ttl:'상상력이 지식보다 중요하다',q:'"Imagination is more important than knowledge."',tags:[{t:'수학',c:'#60C3FF'},{t:'과학',c:'#6BDA8A'}],charType:'scientist',
+intro:'아인슈타인은 상대성 이론을 수식보다 사고 실험으로 먼저 구상했습니다. 이 문장은 수학적 모델링과 귀납·연역을 탐구하게 합니다.',
+passages:[{lbl:'지식의 한계와 상상력',
+en:'<p>"Imagination is more important than knowledge. For knowledge is <mark data-t="한정된">limited</mark>, whereas imagination <mark data-t="둘러싸다">encircles</mark> the world."</p><p>"If you can not explain it simply, you do not understand it well enough."</p>',
+ko:'<p>"상상력이 지식보다 중요합니다. 지식은 한정되어 있지만 상상력은 세계를 둘러쌉니다."</p><p>"간단하게 설명할 수 없다면, 충분히 이해하지 못한 것입니다."</p>',
+vocab:['encircles(둘러싸다)','limited(한정된)','curiosity(호기심)'],
+notice:'<b>탐구 실마리:</b> "간단하게 설명할 수 없다면"은 수학에서 증명의 간결성(elegance)과 연결됩니다.'}],
+inqs:[{icon:'✨',sub:'수학 — 수학적 증명',cur:'2022개정',color:'#60C3FF',q:'피타고라스 정리의 가장 아름다운 증명을 찾아라',why:'"간단하게 설명할 수 없다면 이해 못한 것"이라는 말은 수학 증명의 간결성을 요구합니다.',how:'피타고라스 정리 증명 방법 200가지 중 3가지 비교 → 간결성 기준 정의'}],
+thinks:['E=mc²를 중학생에게 "간단하게" 설명해보세요.']}
+];
+
+// 나머지 토픽 데이터 (13개 추가)
+T.push(
+{id:'frost',type:['novel'],subj:['math','ethics'],color:'#F5C842',src:'로버트 프로스트 가지 않은 길(1916)',ttl:'가지 않은 길',q:'"I took the one less traveled by, and that has made all the difference."',tags:[{t:'수학',c:'#F5C842'},{t:'경제',c:'#4DD9C0'}],charType:'thinker',
+intro:'두 길이 갈라지는 숲에서의 선택. 의사결정 나무, 경로 의존성, 기회비용이 이 짧은 시 안에 압축되어 있습니다.',
+passages:[{lbl:'두 길 — 선택의 구조',
+en:'<p>"Two roads <mark data-t="갈라지다">diverged</mark> in a yellow wood, and sorry I could not travel both."</p><p>"I took the one less traveled by, and that has made all the difference."</p>',
+ko:'<p>"노란 숲 속에서 두 갈래 길이 갈라졌습니다. 안타깝게도 나는 두 길을 모두 갈 수 없어."</p><p>"덜 다닌 길을 택했습니다. 그리고 그것이 모든 차이를 만들었습니다."</p>',
+vocab:['diverged(갈라지다)','less traveled(덜 다닌)'],
+notice:'<b>탐구 실마리:</b> "두 길"은 의사결정 나무의 첫 분기점입니다. 경로 의존성(path dependency)으로 초기 선택이 이후 모든 것을 바꾼다는 경제학 개념과 연결됩니다.'}],
+inqs:[{icon:'🌲',sub:'수학 — 경우의 수',cur:'2022개정',color:'#F5C842',q:'의사결정 나무 — 10번의 선택이 만드는 경우의 수',why:'"두 길"의 선택이 반복될 때 n번 후 가능한 경로 수는 2n으로 폭발합니다.',how:'n=1~5 의사결정 나무 그리기 → 2n 패턴 → 각 경로 확률'}],
+thinks:['진로 선택 A대학 vs B대학을 의사결정 나무로 그리고 기회비용을 적어보세요.']},
+
+{id:'tesla',type:['speech'],subj:['science','math'],color:'#6BDA8A',src:'니콜라 테슬라 인터뷰(1934)',ttl:'에너지·주파수·진동',q:'"Think in terms of energy, frequency, and vibration."',tags:[{t:'물리학',c:'#6BDA8A'},{t:'수학',c:'#4DD9C0'}],charType:'scientist',
+intro:'에너지·주파수·진동 — 이 세 단어는 삼각함수·주기함수·파동방정식이라는 수학적 구조와 완벽하게 연결됩니다.',
+passages:[{lbl:'에너지·주파수·진동의 삼위일체',
+en:'<p>"If you want to find the secrets of the universe, think in terms of <mark data-t="에너지">energy</mark>, <mark data-t="주파수">frequency</mark>, and <mark data-t="진동">vibration</mark>."</p>',
+ko:'<p>"우주의 비밀을 발견하고 싶다면, 에너지·주파수·진동의 관점에서 생각하세요."</p>',
+vocab:['frequency(주파수)','vibration(진동)'],
+notice:'<b>탐구 실마리:</b> 주파수는 삼각함수 y=A×sin(2πft)의 f입니다. 한국 가정용 전기 60Hz를 이 함수로 표현해보세요.'}],
+inqs:[{icon:'〰️',sub:'수학I — 삼각함수',cur:'2022개정',color:'#6BDA8A',q:'교류 전기 y=A×sin(2πft) — 주파수와 진폭을 바꿔보자',why:'테슬라의 교류 전기는 y=sin(2π×60×t)로 표현됩니다.',how:'y=A×sin(2πft) 그래프 → A·f 변화 관찰 → 한국(60Hz)과 유럽(50Hz) 비교'}],
+thinks:['한국 전기 60Hz와 유럽 50Hz의 차이가 실생활에 어떤 영향을 미칠까요?']},
+
+{id:'mandela',type:['speech'],subj:['social'],color:'#FF7096',src:'넬슨 만델라 취임 연설(1994)',ttl:'교육이 세상을 바꾼다',q:'"Education is the most powerful weapon to change the world."',tags:[{t:'사회',c:'#FF7096'},{t:'통계',c:'#4DD9C0'}],charType:'speaker',
+intro:'27년 감옥 후 남아공 최초 흑인 대통령이 된 만델라. 교육이 세상을 바꾼다는 이 문장은 인적 자본론, 교육 불평등, 사회이동성과 연결됩니다.',
+passages:[{lbl:'교육의 힘 — 데이터로 보기',
+en:'<p>"Education is the most powerful <mark data-t="무기">weapon</mark> which you can use to change the world."</p><p>"I learned that <mark data-t="용기">courage</mark> was not the absence of fear, but the <mark data-t="극복">triumph</mark> over it."</p>',
+ko:'<p>"교육은 여러분이 세상을 바꾸는 데 사용할 수 있는 가장 강력한 무기입니다."</p><p>"나는 용기가 두려움의 부재가 아니라 두려움에 대한 승리임을 배웠습니다."</p>',
+vocab:['weapon(무기)','triumph(극복)','courage(용기)'],
+notice:'<b>탐구 실마리:</b> "교육이 무기"라는 주장을 PISA 데이터, 교육 연수와 소득 상관관계로 검증해보세요.'}],
+inqs:[{icon:'📚',sub:'사회 — 사회이동성',cur:'2022개정',color:'#FF7096',q:'교육 연수와 소득의 상관관계 — 교육이 계층이동을 가능하게 하나?',why:'만델라의 "교육=무기" 주장이 실제 데이터에서 검증되는지 탐구합니다.',how:'OECD 교육지표 수집 → 교육 연수별 평균 소득 산점도 → 상관계수 계산'}],
+thinks:['교육 연수 1년 = 소득 10% 증가라면, 대졸(16년)과 고졸(12년)의 생애 소득 차이는?']},
+
+{id:'sagan',type:['novel'],subj:['science','ethics'],color:'#9B7FFF',src:'칼 세이건 창백한 푸른 점(1994)',ttl:'창백한 푸른 점',q:'"Look again at that dot. That is here. That is home. That is us."',tags:[{t:'지구과학',c:'#9B7FFF'},{t:'윤리',c:'#F5C842'}],charType:'thinker',
+intro:'보이저 1호가 60억 킬로미터 밖에서 찍은 지구 사진. 우주의 스케일, 지수 표기법, 환경 윤리가 탐구 주제입니다.',
+passages:[{lbl:'우주 속 지구의 크기',
+en:'<p>"Look again at that dot. That\'s here. That\'s home. That\'s us. On it everyone you love, everyone you know, everyone you ever heard of, every human being who ever was, lived out their lives."</p><p>"Our planet is a lonely <mark data-t="점">speck</mark> in the great enveloping <mark data-t="우주적 어둠">cosmic dark</mark>."</p>',
+ko:'<p>"저 점을 다시 보세요. 저기가 여기입니다. 저기가 집입니다. 저기가 우리입니다. 당신이 사랑하는 모든 사람, 모든 인류가 저기서 삶을 살았습니다."</p><p>"우리 행성은 광활한 우주적 어둠 속의 외로운 점입니다."</p>',
+vocab:['speck(점)','cosmic(우주적)'],
+notice:'<b>탐구 실마리:</b> 지구와 보이저 1호 사이 60억 킬로미터 = 6×10⁹km. 이 거리를 빛의 속도로 나누면 탐구가 시작됩니다.'}],
+inqs:[{icon:'🌌',sub:'지구과학I — 우주의 크기',cur:'2022개정',color:'#9B7FFF',q:'60억 킬로미터 — 지수 표기법으로 우주 스케일 탐구',why:'6×10⁹km를 실감하기 위해 빛의 속도로 몇 시간인지, 인류 최고속 탐사선으로 몇 년인지 비교합니다.',how:'6×10⁹km ÷ 3×10⁵km/s → 탐사선 속도 비교 → 알파 센타우리까지 비교'}],
+thinks:['지구 직경 12,742km, 보이저 1호 거리 6×10⁹km — 지구 직경의 몇 배인가요?']},
+
+{id:'hemingway',type:['novel'],subj:['math'],color:'#4DD9C0',src:'헤밍웨이 노인과 바다(1952)',ttl:'패배하지 않는다',q:'"A man can be destroyed but not defeated."',tags:[{t:'수학',c:'#4DD9C0'},{t:'문학',c:'#F5C842'}],charType:'thinker',
+intro:'84일 동안 고기를 한 마리도 못 잡은 노인. 이 이야기는 확률론적 불운과 기하분포라는 수학적 탐구 주제를 열어줍니다.',
+passages:[{lbl:'84일의 불운 — 확률과 인내',
+en:'<p>"A man can be destroyed but not <mark data-t="패배한">defeated</mark>."</p><p>"Every day is a new day. It is better to be lucky. But I would rather be <mark data-t="정확한">exact</mark>. Then when luck comes you are <mark data-t="준비된">ready</mark>."</p>',
+ko:'<p>"인간은 파괴될 수 있어도 패배하지는 않는다."</p><p>"매일이 새로운 날이다. 운이 좋은 것이 낫지. 하지만 나는 정확한 편을 택하겠다. 그래야 운이 올 때 준비가 되어 있으니까."</p>',
+vocab:['defeated(패배한)','exact(정확한)','ready(준비된)'],
+notice:'<b>탐구 실마리:</b> 매일 물고기를 잡을 확률이 p라면, 84일 연속 실패 확률은 (1-p)^84입니다.'}],
+inqs:[{icon:'🎣',sub:'수학 — 확률과 통계',cur:'2022개정',color:'#4DD9C0',q:'84일 연속 실패 확률 — 독립시행과 기하분포',why:'하루 성공 확률 p일 때 84일 연속 실패 확률=(1-p)^84로 계산합니다.',how:'p=0.3,0.5,0.7로 설정 → (1-p)^84 계산 → 기하분포 기대값 E[X]=1/p'}],
+thinks:['하루 물고기 잡을 확률이 60%라면, 84일 연속 못 잡을 확률은?']},
+
+{id:'aristotle',type:['novel'],subj:['ethics','science'],color:'#F5C842',src:'아리스토텔레스 니코마코스 윤리학(BC 350)',ttl:'우리는 반복하는 행동이다',q:'"Excellence is not an act, but a habit."',tags:[{t:'윤리',c:'#F5C842'},{t:'과학',c:'#6BDA8A'}],charType:'reader',
+intro:'습관이 탁월함을 만든다는 이 주장을 현대 심리학은 "1만 시간의 법칙"으로, 뇌과학은 "시냅스 가소성"으로 설명합니다.',
+passages:[{lbl:'탁월함은 습관이다',
+en:'<p>"We are what we repeatedly do. Excellence, then, is not an act, but a <mark data-t="습관">habit</mark>."</p>',
+ko:'<p>"우리는 우리가 반복적으로 하는 것입니다. 그러므로 탁월함은 행동이 아니라 습관입니다."</p>',
+vocab:['habit(습관)','excellence(탁월함)'],
+notice:'<b>탐구 실마리:</b> "1만 시간의 법칙"을 뒷받침하는 에릭슨 박사의 연구와 이를 반박하는 연구들이 있습니다.'}],
+inqs:[{icon:'🧠',sub:'생명과학 / 심리학',cur:'2022개정',color:'#6BDA8A',q:'"1만 시간의 법칙"은 과학적으로 타당한가?',why:'아리스토텔레스의 "반복이 탁월함을 만든다"는 주장을 현대 연구로 검증합니다.',how:'에릭슨의 의도적 연습(deliberate practice) 탐구 → 반박 연구 비교 → 실험 설계'}],
+thinks:['1만 시간을 하루 3시간씩 연습한다면 몇 년이 걸릴까요?']},
+
+{id:'twain',type:['novel'],subj:['math','social'],color:'#60C3FF',src:'마크 트웨인 인용',ttl:'통계의 함정',q:'"There are lies, damned lies, and statistics."',tags:[{t:'통계',c:'#60C3FF'},{t:'수학',c:'#9B7FFF'}],charType:'thinker',
+intro:'통계가 어떻게 거짓말처럼 사용될 수 있는지를 꿰뚫는 이 말. 통계 해석의 함정과 비판적 데이터 리터러시가 탐구 주제입니다.',
+passages:[{lbl:'세 가지 거짓말',
+en:'<p>"There are three kinds of lies: lies, damned lies, and <mark data-t="통계">statistics</mark>."</p><p>"Facts are <mark data-t="완고한">stubborn</mark>, but statistics are more <mark data-t="유연한">pliable</mark>."</p>',
+ko:'<p>"세 가지 거짓말이 있습니다. 거짓말, 새빨간 거짓말, 그리고 통계."</p><p>"사실은 완고하지만, 통계는 더 유연합니다."</p>',
+vocab:['statistics(통계)','stubborn(완고한)','pliable(유연한)'],
+notice:'<b>탐구 실마리:</b> 같은 데이터도 어떻게 표현하느냐에 따라 전혀 다른 결론이 나옵니다.'}],
+inqs:[{icon:'📊',sub:'수학 — 통계',cur:'2022개정',color:'#60C3FF',q:'같은 데이터, 다른 결론 — 통계 왜곡의 5가지 기법',why:'"통계는 유연하다"는 말은 동일 데이터로 정반대 결론을 이끌 수 있다는 것입니다.',how:'동일 성적 데이터로 1평균 2중앙값 3y축 조작 4표본 편향 5상관→인과 오류 5가지 왜곡 사례 제작'}],
+thinks:['뉴스에서 "지지율 상승"을 볼 때 어떤 정보가 있어야 수치를 신뢰할 수 있을까요?']},
+
+{id:'shaw',type:['speech'],subj:['social','ethics'],color:'#9B7FFF',src:'조지 버나드 쇼 / 케네디 인용(1966)',ttl:'"왜?"가 아닌 "왜 안 돼?"',q:'"I dream things that never were, and ask why not."',tags:[{t:'사회',c:'#9B7FFF'},{t:'윤리',c:'#F5C842'}],charType:'thinker',
+intro:'"현실을 질문하는 것"과 "가능성을 상상하는 것"의 차이. 혁신과 창의성의 본질을 탐구하게 합니다.',
+passages:[{lbl:'"왜?"와 "왜 안 돼?" — 질문의 방향',
+en:'<p>"Some see things as they are and ask <mark data-t="왜?">why</mark>. I dream things that never were, and ask <mark data-t="왜 안 돼?">why not</mark>."</p>',
+ko:'<p>"어떤 사람들은 세상이 있는 그대로를 보고 왜?라고 묻습니다. 나는 존재하지 않는 것들을 꿈꾸고 왜 안 돼?라고 묻습니다."</p>',
+vocab:['progress(진보)','impossible(불가능한)'],
+notice:'<b>탐구 실마리:</b> "왜 안 돼?"로 시작된 혁신들의 공통 구조를 분석해보세요.'}],
+inqs:[{icon:'💡',sub:'사회 — 혁신과 사회변동',cur:'2022개정',color:'#9B7FFF',q:'"왜 안 돼?"로 세상을 바꾼 혁신 사례 — 공통 구조 분석',why:'스마트폰, 에어비앤비 등은 "당연한 가정"을 뒤집는 질문에서 시작됐습니다.',how:'혁신 사례 3가지 → 뒤집은 가정 분석 → "왜 안 돼?" 질문 생성'}],
+thinks:['학교에서 "당연하다고 여기는 것" 3가지를 쓰고 "왜 안 돼?"라는 질문을 던져보세요.']},
+
+{id:'feynman',type:['speech'],subj:['science','math'],color:'#6BDA8A',src:'리처드 파인만 칼텍 강의(1960s)',ttl:'모르는 것을 아는 것이 과학이다',q:'"Questions that cannot be answered beat answers that cannot be questioned."',tags:[{t:'과학',c:'#6BDA8A'},{t:'수학',c:'#4DD9C0'}],charType:'scientist',
+intro:'노벨 물리학상 수상자이자 최고의 과학 교육자 파인만. 이 문장은 반증 가능성, 과학 철학, 탐구의 자세를 이야기합니다.',
+passages:[{lbl:'질문의 가치',
+en:'<p>"I would rather have questions that cannot be answered than answers that cannot be <mark data-t="질문받다">questioned</mark>."</p><p>"The first principle is that you must not fool yourself — and you are the easiest person to fool."</p>',
+ko:'<p>"나는 답할 수 없는 질문이, 질문할 수 없는 답보다 낫다고 생각합니다."</p><p>"첫 번째 원칙은 자신을 속이지 않아야 한다는 것입니다. 당신이 가장 속이기 쉬운 사람입니다."</p>',
+vocab:['questioned(질문받는)','ignorance(무지)','principle(원칙)'],
+notice:'<b>탐구 실마리:</b> "질문할 수 없는 답"은 과학에서 "반증 가능성(falsifiability)"이 없는 주장입니다.'}],
+inqs:[{icon:'🔬',sub:'과학 탐구 방법론',cur:'2022개정',color:'#6BDA8A',q:'"반증 가능한 가설"이란? — 파인만과 포퍼의 과학 철학',why:'파인만의 "질문할 수 없는 답"은 포퍼의 "반증 가능성"과 정확히 맞닿아 있습니다.',how:'반증 가능 vs 불가능 가설 비교 → 반증 가능 가설 설계 → 실험 설계 조건 탐구'}],
+thinks:['반증 가능한 가설을 직접 3가지 만들어보세요. 점성술과 어떻게 다른가요?']},
+
+{id:'frankl',type:['novel'],subj:['ethics','social'],color:'#9B7FFF',src:'빅터 프랭클 죽음의 수용소에서(1946)',ttl:'마지막 자유',q:'"Everything can be taken from a man but one thing: the last of human freedoms."',tags:[{t:'윤리',c:'#9B7FFF'},{t:'심리',c:'#F5C842'}],charType:'thinker',
+intro:'아우슈비츠 생존자 프랭클이 쓴 책. 극한 상황에서도 태도를 선택할 수 있는 자유를 이야기합니다. 자유의지론, 행동경제학, 넛지와 연결됩니다.',
+passages:[{lbl:'마지막 자유',
+en:'<p>"Everything can be taken from a man but one thing: the last of the human freedoms — to choose one\'s <mark data-t="태도">attitude</mark> in any given set of <mark data-t="상황">circumstances</mark>."</p><p>"Between <mark data-t="자극">stimulus</mark> and <mark data-t="반응">response</mark> there is a space. In that space is our power to choose."</p>',
+ko:'<p>"인간에게서 모든 것을 빼앗아 갈 수 있지만, 딱 하나 — 어떤 상황에서든 자신의 태도를 선택하는 최후의 인간 자유만은 빼앗을 수 없습니다."</p><p>"자극과 반응 사이에는 공간이 있습니다. 그 공간에 우리가 반응을 선택하는 힘이 있습니다."</p>',
+vocab:['attitude(태도)','circumstances(상황)','stimulus(자극)'],
+notice:'<b>탐구 실마리:</b> "자극-반응 공간"은 행동경제학의 넛지 이론(탈러·선스타인)에서 "선택 설계"와 연결됩니다.'}],
+inqs:[{icon:'🧠',sub:'행동경제학 / 생활과 윤리',cur:'2022개정',color:'#9B7FFF',q:'"자극-반응 공간" — 넛지 이론과 선택 설계',why:'프랭클의 "공간"은 넛지 이론에서 "선택 설계"와 연결됩니다.',how:'넛지 이론 탐구 → 학교 넛지 사례 → 직접 넛지 설계 → 효과 측정'}],
+thinks:['학교 급식에서 건강한 음식 선택을 늘리는 넛지를 설계해보세요.']},
+
+{id:'mandela2',type:['speech'],subj:['social','ethics'],color:'#FF7096',src:'넬슨 만델라 저서 발언',ttl:'불가능은 이루어지기 전까지만',q:'"It always seems impossible until it is done."',tags:[{t:'사회',c:'#FF7096'},{t:'윤리',c:'#F5C842'}],charType:'speaker',
+intro:'만델라의 두 번째 탐구 주제. "불가능"이 "가능"으로 바뀌는 역사적 순간들을 데이터로 분석합니다.',
+passages:[{lbl:'불가능의 역사',
+en:'<p>"It always seems <mark data-t="불가능한">impossible</mark> until it\'s done."</p><p>"The greatest glory in living lies not in never falling, but in rising every time we fall."</p>',
+ko:'<p>"무언가가 이루어지기 전까지는 언제나 불가능해 보입니다."</p><p>"삶에서 가장 큰 영광은 결코 넘어지지 않는 것이 아니라, 넘어질 때마다 일어서는 것입니다."</p>',
+vocab:['impossible(불가능한)','glory(영광)'],
+notice:'<b>탐구 실마리:</b> 역사상 "불가능하다"고 여겨졌던 기술·사회 혁신 목록을 만들고, 실현까지 걸린 시간의 패턴을 분석해보세요.'}],
+inqs:[{icon:'📈',sub:'사회 — 사회변동',cur:'2022개정',color:'#FF7096',q:'"불가능"이 "가능"으로 — 역사적 혁신 사례의 시간 패턴',why:'"불가능"→"가능"의 전환에 걸리는 시간이 점점 짧아지고 있습니다.',how:'비행기·인터넷·스마트폰·AI 혁신의 실현까지 예측 기간 수집 → 시계열 분석'}],
+thinks:['지금 "불가능하다"고 여겨지는 것 중 10년 안에 실현될 것을 예측해보세요.']}
+);
+
+// ── RENDER HOME CARDS
+function renderHome(){
+  const g=document.getElementById('cg');
+  g.innerHTML=T.map(t=>`
+  <div class="card" data-type="${t.type.join(' ')}" data-subj="${t.subj.join(' ')}" onclick="openTopic('${t.id}')">
+    <div class="card-glow" style="background:radial-gradient(circle at 50% 0,${t.color}30,transparent 70%)"></div>
+    <div class="card-scene" style="background:linear-gradient(135deg,${t.color}16,${t.color}06)">
+      ${charSVG(t.charType,t.color,76)}
+      <div style="background:rgba(255,255,255,.07);border:1.5px solid ${t.color};border-radius:11px;padding:7px 11px;font-size:10px;color:#fff;font-style:italic;line-height:1.55;max-width:200px;margin-top:7px;text-align:center"><span style="color:${t.color}">"</span>${t.q.length>60?t.q.slice(0,60)+'...':t.q}<span style="color:${t.color}">"</span></div>
+    </div>
+    <div class="card-body">
+      <div class="card-src">${t.src}</div>
+      <div class="card-ttl">${t.ttl}</div>
+      <div class="card-q">${t.q.length>70?t.q.slice(0,70)+'...':t.q}</div>
+      <div class="card-tags">${t.tags.map(tg=>`<span class="tag" style="color:${tg.c};border-color:${tg.c}44;background:${tg.c}14">${tg.t}</span>`).join('')}</div>
+    </div>
+  </div>`).join('');
+}
+
+function fc(type,btn){
+  document.querySelectorAll('.fb').forEach(b=>b.classList.remove('on'));btn.classList.add('on');
+  document.querySelectorAll('.card').forEach(c=>{
+    const show=type==='all'||c.dataset.type.includes(type)||c.dataset.subj.includes(type);
+    c.style.display=show?'':'none';
+  });
+}
+
+// ── OPEN TOPIC (핵심: home 숨기고 topicPage 보이기)
+function openTopic(id){
+  const t=T.find(x=>x.id===id);if(!t)return;
+  document.getElementById('home').style.display='none';
+  document.getElementById('topicPage').style.display='block';
+  document.getElementById('topicPage').style.maxWidth='840px';
+  document.getElementById('topicPage').style.margin='0 auto';
+  document.getElementById('topicPage').style.padding='18px';
+  document.getElementById('backBtn').style.display='flex';
+  window.scrollTo({top:0,behavior:'smooth'});
+
+  const pf=getPF();
+  const existing=pf.find(e=>e.id==='card-'+id);
+
+  document.getElementById('topicPage').innerHTML=`
+  <div style="animation:fadeUp .5s ease">
+    <div class="t-src" style="background:${t.color}20;color:${t.color};border:1px solid ${t.color}44">${t.src}</div>
+    <div class="t-title">${t.ttl}</div>
+    <div class="t-intro">${t.intro}</div>
+    <div class="char-stage" style="background:linear-gradient(135deg,${t.color}12,transparent)">
+      <div style="display:flex;flex-direction:column;align-items:center;gap:12px">
+        ${charSVG(t.charType,t.color,105)}
+        <div style="background:rgba(255,255,255,.07);border:1.5px solid ${t.color};border-radius:13px;padding:11px 15px;font-size:11.5px;color:#fff;font-style:italic;line-height:1.65;max-width:310px;text-align:center">
+          <span style="color:${t.color};font-size:15px">"</span>${t.q}<span style="color:${t.color};font-size:15px">"</span>
+          <div style="margin-top:8px;font-size:10px;color:${t.color};font-style:normal;font-weight:700">— ${t.src}</div>
+        </div>
+      </div>
+    </div>
+    <div class="sec-ttl">📖 원문 읽기 <small style="font-size:11.5px;font-weight:400;color:var(--text3)">단락별로 펼쳐서 읽어보세요</small></div>
+    <div class="passage-wrap">
+      ${t.passages.map((p,i)=>`
+      <div class="pb ${i===0?'open':''}" id="pb_${id}_${i}">
+        <div class="pb-hdr" onclick="togPb('${id}',${i})">
+          <div class="pb-num" style="background:${t.color};color:#000">${i+1}</div>
+          <div class="pb-lbl">${p.lbl}</div>
+          <div class="pb-chev">&#x25BC;</div>
+        </div>
+        <div class="pb-body">
+          <div class="en-full">${p.en}</div>
+          <div class="ko-box"><div class="ko-ttl">&#x1F1F0;&#x1F1F7; 한국어 번역</div>${p.ko}</div>
+          <div class="vocab-row">${p.vocab.map(v=>`<span class="vocab">&#x1F4CC; ${v}</span>`).join('')}</div>
+          <div class="notice">${p.notice}</div>
+        </div>
+      </div>`).join('')}
+    </div>
+    <div class="sec-ttl">&#x1F52C; 탐구 주제</div>
+    <div class="inq-grid">
+      ${t.inqs.map(q=>`
+      <div class="iq" style="border-color:${q.color}35;background:linear-gradient(135deg,${q.color}0e,transparent)">
+        <div class="iq-icon">${q.icon}</div>
+        <div class="iq-sub" style="color:${q.color}">${q.sub}</div>
+        <div class="iq-q">${q.q}</div>
+        <div class="iq-why">${q.why}</div>
+        <div class="iq-how"><b style="color:var(--text2)">탐구 방법:</b> ${q.how}</div>
+        <div class="iq-tag" style="background:${q.color}20;color:${q.color};border:1px solid ${q.color}38">${q.cur}</div>
+      </div>`).join('')}
+    </div>
+    <div class="think-box">
+      <h3>&#x1F4AD; 더 깊이 생각해보기</h3>
+      ${t.thinks.map((q,i)=>`<div class="tq"><div class="tq-n">Q${i+1}</div><p>${q}</p></div>`).join('')}
+    </div>
+    <div class="memo-panel">
+      <h3>&#x1F3C6; 이 탐구를 포트폴리오에 저장</h3>
+      <textarea class="memo-ta" id="memoTa" rows="4" placeholder="탐구를 하면서 알게 된 것, 더 조사하고 싶은 것, 세특에 쓸 내용 등을 자유롭게 메모해보세요...">${existing?existing.memo:''}</textarea>
+      <div class="memo-row">
+        <button class="memo-save" onclick="saveMemo('${id}')">&#x1F4BE; 포트폴리오에 저장</button>
+        <span class="memo-saved" id="memoSaved">&#x2705; 저장되었습니다!</span>
+      </div>
+    </div>
+  </div>`;
+  bindMark();
+}
+
+function togPb(id,i){document.getElementById('pb_'+id+'_'+i).classList.toggle('open');}
+
+function goHome(){
+  document.getElementById('home').style.display='block';
+  document.getElementById('topicPage').style.display='none';
+  document.getElementById('topicPage').innerHTML='';
+  document.getElementById('backBtn').style.display='none';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// ── PORTFOLIO
+const PF_KEY='inq_pf_v3';
+function getPF(){try{return JSON.parse(localStorage.getItem(PF_KEY)||'[]');}catch{return[];}}
+function savePF(d){try{localStorage.setItem(PF_KEY,JSON.stringify(d));}catch{}}
+
+function saveMemo(id){
+  const ta=document.getElementById('memoTa');if(!ta||!ta.value.trim()){alert('메모를 입력해주세요!');return;}
+  const t=T.find(x=>x.id===id);
+  const pf=getPF().filter(e=>e.id!=='card-'+id);
+  pf.unshift({id:'card-'+id,src:t.src,title:t.ttl,memo:ta.value.trim(),date:new Date().toLocaleDateString('ko-KR')});
+  savePF(pf);
+  const s=document.getElementById('memoSaved');if(s){s.style.display='inline';setTimeout(()=>s.style.display='none',2200);}
+}
+
+function renderPF(){
+  const pf=getPF();
+  document.getElementById('pfStats').innerHTML=`
+    <div class="pf-stat"><div class="pf-stat-n">${pf.length}</div><div class="pf-stat-l">저장된 탐구</div></div>
+    <div class="pf-stat"><div class="pf-stat-n">${new Set(pf.map(e=>e.src)).size}</div><div class="pf-stat-l">탐구 유형</div></div>
+    <div class="pf-stat"><div class="pf-stat-n">${pf.reduce((a,e)=>a+e.memo.length,0)}</div><div class="pf-stat-l">총 글자 수</div></div>`;
+  const el=document.getElementById('pfEntries');
+  if(!pf.length){el.innerHTML='<div class="pf-empty">📭 아직 저장된 탐구가 없어요.<br>각 탐구 카드에서 메모를 작성하고 저장해보세요!</div>';return;}
+  el.innerHTML=pf.map((e,i)=>`
+  <div class="pf-entry" style="animation-delay:${i*0.05}s">
+    <div class="pf-entry-top">
+      <div><div class="pf-entry-src">${e.src}</div><div class="pf-entry-ttl">${e.title}</div></div>
+      <button class="pf-del" onclick="delPF('${e.id}')">&#x2715;</button>
+    </div>
+    <div class="pf-memo">${e.memo.replace(/\n/g,'<br>')}</div>
+    <div class="pf-date">&#x1F4C5; ${e.date}</div>
+  </div>`).join('');
+}
+
+function delPF(id){const pf=getPF().filter(e=>e.id!==id);savePF(pf);renderPF();}
+function clearPF(){if(confirm('모든 포트폴리오를 삭제할까요?')){savePF([]);renderPF();}}
+
+function pfHtmlContent(pf){
+  return '<!DOCTYPE html><html><head><meta charset="UTF-8"><title>탐구 포트폴리오</title><style>body{font-family:sans-serif;padding:30px 40px;color:#222;max-width:800px;margin:0 auto;line-height:1.7}h1{font-size:22px;margin-bottom:4px}.sub{font-size:12px;color:#888;margin-bottom:24px}.entry{border:1px solid #e0e0e0;border-radius:12px;padding:16px;margin-bottom:16px;page-break-inside:avoid}.esrc{font-size:10px;color:#9B7FFF;font-weight:800;margin-bottom:3px}.ettl{font-size:15px;font-weight:700;margin-bottom:9px}.ememo{font-size:13px;color:#444;background:#f9f9f9;border-radius:8px;padding:11px;white-space:pre-wrap}.edate{font-size:10.5px;color:#aaa;margin-top:7px}.footer{text-align:center;margin-top:36px;font-size:11px;color:#ccc}@media print{button{display:none}}</style></head><body>'
+  +'<h1>📚 나의 탐구 포트폴리오</h1><div class="sub">모두의 영어로 탐구하기 | Copyright@All Teachers | '+new Date().toLocaleDateString('ko-KR')+'</div>'
+  +pf.map(e=>'<div class="entry"><div class="esrc">'+e.src+'</div><div class="ettl">'+e.title+'</div><div class="ememo">'+e.memo+'</div><div class="edate">📅 '+e.date+'</div></div>').join('')
+  +'<div class="footer">Copyright@All Teachers</div></body></html>';
+}
+
+function printPF(){const pf=getPF();if(!pf.length){alert('저장된 탐구가 없습니다.');return;}const w=window.open('','_blank');w.document.write(pfHtmlContent(pf));w.document.close();setTimeout(()=>w.print(),400);}
+
+function saveHtmlPF(){
+  const pf=getPF();if(!pf.length){alert('저장된 탐구가 없습니다.');return;}
+  const encoded=btoa(unescape(encodeURIComponent(JSON.stringify(pf))));
+  const html='<!-- PF_DATA:'+encoded+' -->\n'+pfHtmlContent(pf);
+  dlFile(html,'탐구_포트폴리오.html','text/html');
+}
+
+function readPFHtml(input){
+  const f=input.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=e=>{
+    const m=e.target.result.match(/<!--\s*PF_DATA:([A-Za-z0-9+\/=]+)\s*-->/);
+    if(m){try{const d=JSON.parse(decodeURIComponent(escape(atob(m[1]))));const cur=getPF();const merged=[...d,...cur.filter(e2=>!d.find(x=>x.id===e2.id))];savePF(merged);renderPF();alert(d.length+'개 탐구를 불러왔습니다! 기존 데이터와 합쳐졌어요.');}
+    catch(ex){alert('파일을 읽을 수 없습니다. ('+ex.message+')');}}
+    else alert('포트폴리오 데이터가 없는 파일입니다.');
+  };r.readAsText(f);input.value='';
+}
+
+// ── ACTIVITY SHEET
+const ACT_KEY='inq_act_v3';
+const ACT_QS=[
+  '① 이 원문에서 수학·과학·사회 과목과 연결되는 표현이나 개념을 찾아 적어보세요.',
+  '② 위에서 찾은 개념을 바탕으로 탐구 질문 1가지를 스스로 만들어보세요.',
+  '③ 그 탐구 질문에 답하기 위해 어떤 방법(계산, 실험, 데이터 수집 등)을 사용할 것인지 설계하세요.',
+  '④ 탐구를 통해 알게 된 것, 또는 더 알고 싶은 것을 적어보세요.',
+  '⑤ 이 탐구를 세특에 어떻게 연결할 수 있을지 한 문장으로 써보세요.'
+];
+
+function initActivity(){
+  const sel=document.getElementById('actSelect');
+  if(sel.children.length)return;
+  T.forEach((t,i)=>{const o=document.createElement('option');o.value=i;o.textContent=(t.src+' — '+t.ttl).slice(0,45);sel.appendChild(o);});
+  loadActSheet();
+}
+
+function getActData(){try{return JSON.parse(localStorage.getItem(ACT_KEY)||'{}');}catch{return{};}}
+function saveActData(d){try{localStorage.setItem(ACT_KEY,JSON.stringify(d));}catch{}}
+
+function loadActSheet(){
+  const idx=+document.getElementById('actSelect').value;
+  const t=T[idx];const sid=t.id;
+  const saved=getActData()[sid]||{};
+  document.getElementById('actSheet').innerHTML=`
+  <div class="act-sheet" id="actSheetInner">
+    <h3>${t.src} — ${t.ttl}</h3>
+    <div class="act-src">${t.src}</div>
+    <div class="act-quote">"${t.q}"</div>
+    <div class="act-meta-row">
+      <label>이름:</label><input id="actName" placeholder="홍길동" value="${saved.name||''}">
+      <label>학번:</label><input id="actNum" placeholder="1학년 1반 1번" value="${saved.num||''}">
+      <label>날짜:</label><input id="actDate" placeholder="${new Date().toLocaleDateString('ko-KR')}" value="${saved.date||''}">
+    </div>
+    ${ACT_QS.map((q,i)=>`
+    <div class="act-q-block">
+      <div class="act-q-label">${q}</div>
+      <textarea class="act-ta" id="actQ${i}" rows="4" placeholder="여기에 작성하세요...">${saved['q'+i]||''}</textarea>
+    </div>`).join('')}
+  </div>`;
+  document.querySelectorAll('#actSheetInner input,#actSheetInner textarea').forEach(el=>{
+    el.addEventListener('input',()=>autoSaveAct(sid));
+  });
+}
+
+function autoSaveAct(sid){
+  const d=getActData();
+  d[sid]={name:document.getElementById('actName')?.value||'',num:document.getElementById('actNum')?.value||'',date:document.getElementById('actDate')?.value||''};
+  document.querySelectorAll('[id^="actQ"]').forEach((el,i)=>d[sid]['q'+i]=el.value);
+  saveActData(d);
+}
+
+function getActHtmlContent(){
+  const idx=+document.getElementById('actSelect').value;
+  const t=T[idx];
+  const name=document.getElementById('actName')?.value||'';
+  const num=document.getElementById('actNum')?.value||'';
+  const date=document.getElementById('actDate')?.value||'';
+  const qs=[];document.querySelectorAll('[id^="actQ"]').forEach((el,i)=>qs.push(el.value));
+  const encoded=btoa(unescape(encodeURIComponent(JSON.stringify({sid:t.id,idx,name,num,date,qs}))));
+  return '<!-- ACT_DATA:'+encoded+' -->\n'
+  +'<!DOCTYPE html><html><head><meta charset="UTF-8"><title>탐구 활동지 — '+t.ttl+'</title>'
+  +'<style>body{font-family:sans-serif;padding:30px 40px;color:#222;max-width:800px;margin:0 auto;line-height:1.7}h1{font-size:18px;margin-bottom:4px}.meta{font-size:12px;color:#888;margin-bottom:20px;display:flex;gap:20px;flex-wrap:wrap}.quote{background:#f5f5f5;border-left:3px solid #F5C842;padding:12px 14px;font-style:italic;border-radius:6px;margin-bottom:20px;font-size:13px}.q-block{margin-bottom:16px}.q-label{font-size:12.5px;font-weight:700;color:#6B4FFF;margin-bottom:6px}.q-ans{background:#f9f9f9;border:1px solid #e0e0e0;border-radius:8px;padding:12px;font-size:13px;min-height:80px;white-space:pre-wrap;color:#333}.footer{margin-top:36px;font-size:11px;color:#bbb;text-align:center}@media print{button{display:none}}</style></head><body>'
+  +'<h1>📝 탐구 활동지</h1><div style="font-size:16px;font-weight:700;margin-bottom:8px">'+t.src+' — '+t.ttl+'</div>'
+  +'<div class="meta"><span>👤 '+name+'</span><span>🏫 '+num+'</span><span>📅 '+date+'</span></div>'
+  +'<div class="quote">"'+t.q+'"</div>'
+  +ACT_QS.map((q,i)=>'<div class="q-block"><div class="q-label">'+q+'</div><div class="q-ans">'+(qs[i]||'(미작성)')+'</div></div>').join('')
+  +'<div class="footer">모두의 영어로 탐구하기 | Copyright@All Teachers</div></body></html>';
+}
+
+function saveActHtml(){const idx=+document.getElementById('actSelect').value;dlFile(getActHtmlContent(),'탐구활동지_'+T[idx].id+'.html','text/html');}
+function printAct(){const w=window.open('','_blank');const c=getActHtmlContent().replace(/<!--.*?-->\n/,'');w.document.write(c);w.document.close();setTimeout(()=>w.print(),400);}
+
+function readActHtml(input){
+  const f=input.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=e=>{
+    const m=e.target.result.match(/<!--\s*ACT_DATA:([A-Za-z0-9+\/=]+)\s*-->/);
+    if(m){try{
+      const d=JSON.parse(decodeURIComponent(escape(atob(m[1]))));
+      const sel=document.getElementById('actSelect');
+      const idx=T.findIndex(t=>t.id===d.sid);
+      if(idx>=0){sel.value=idx;loadActSheet();}
+      setTimeout(()=>{
+        if(document.getElementById('actName'))document.getElementById('actName').value=d.name||'';
+        if(document.getElementById('actNum'))document.getElementById('actNum').value=d.num||'';
+        if(document.getElementById('actDate'))document.getElementById('actDate').value=d.date||'';
+        (d.qs||[]).forEach((v,i)=>{const el=document.getElementById('actQ'+i);if(el)el.value=v;});
+        alert('활동지를 불러왔습니다! 이어서 작성하세요.');
+      },250);
+    }catch(ex){alert('파일 읽기 실패: '+ex.message);}}
+    else alert('활동지 데이터가 없는 파일입니다.');
+  };r.readAsText(f);input.value='';
+}
+
+function dlFile(content,name,type){
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type}));a.download=name;document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(a.href);
+}
+
+// ── NETWORK MAP
+let netReady=false;
+function initNetwork(){
+  if(netReady)return;netReady=true;
+  const cv=document.getElementById('netCanvas');
+  const ntip=document.getElementById('ntip');
+  const DPR=window.devicePixelRatio||1;
+  const HUBS=[
+    {id:'math',label:'수학',color:'#9B7FFF',fx:.18,fy:.2},
+    {id:'statistics',label:'통계',color:'#60C3FF',fx:.50,fy:.08},
+    {id:'science',label:'과학',color:'#6BDA8A',fx:.82,fy:.2},
+    {id:'social',label:'사회',color:'#FF7096',fx:.82,fy:.72},
+    {id:'ethics',label:'윤리',color:'#F5C842',fx:.18,fy:.72},
+    {id:'economy',label:'경제',color:'#FFB347',fx:.50,fy:.90},
+  ];
+  function mainSubj(t){
+    const p=['math','statistics','science','social','ethics','economy'];
+    for(const s of p)if(t.subj.includes(s))return s;return 'social';
+  }
+  const nodes=[];
+  HUBS.forEach(h=>{
+    const cards=T.filter(t=>mainSubj(t)===h.id);
+    cards.forEach((t,i)=>{
+      const ang=(i/Math.max(cards.length,1))*Math.PI*2-Math.PI/2;
+      const r=0.12+0.02*(i%2);
+      nodes.push({id:t.id,label:t.ttl.slice(0,9),color:t.color,hubId:h.id,fx:Math.min(.95,Math.max(.05,h.fx+Math.cos(ang)*r)),fy:Math.min(.93,Math.max(.05,h.fy+Math.sin(ang)*r)),r:17});
+    });
+  });
+  const links=[];
+  nodes.forEach(n=>{const h=HUBS.find(h=>h.id===n.hubId);if(h)links.push({from:n,toHub:h});});
+
+  function resize(){const rect=cv.getBoundingClientRect();cv.width=rect.width*DPR;cv.height=rect.height*DPR;}
+  resize();window.addEventListener('resize',()=>{resize();draw();});
+
+  let hov=null;
+  function W(){return cv.width/DPR;}function H(){return cv.height/DPR;}
+  function px(v){return v*W();}function py(v){return v*H();}
+
+  function draw(){
+    const ctx=cv.getContext('2d');
+    ctx.clearRect(0,0,cv.width,cv.height);ctx.save();ctx.scale(DPR,DPR);
+    // hub→card links
+    links.forEach(l=>{const h=l.toHub;
+      ctx.beginPath();ctx.moveTo(px(l.from.fx),py(l.from.fy));ctx.lineTo(px(h.fx),py(h.fy));
+      ctx.strokeStyle=h.color+'55';ctx.lineWidth=1.4;ctx.stroke();});
+    // hubs
+    HUBS.forEach(h=>{const x=px(h.fx),y=py(h.fy);
+      const gr=ctx.createRadialGradient(x,y,0,x,y,28);
+      gr.addColorStop(0,h.color+'CC');gr.addColorStop(1,h.color+'44');
+      ctx.beginPath();ctx.arc(x,y,26,0,Math.PI*2);ctx.fillStyle=gr;ctx.fill();
+      ctx.strokeStyle=h.color;ctx.lineWidth=2;ctx.stroke();
+      ctx.fillStyle='#fff';ctx.font='bold 11px Noto Sans KR,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(h.label,x,y);});
+    // card nodes
+    nodes.forEach(n=>{const x=px(n.fx),y=py(n.fy);const isH=hov&&hov.id===n.id;
+      const gr=ctx.createRadialGradient(x,y,0,x,y,n.r);
+      gr.addColorStop(0,n.color+(isH?'FF':'CC'));gr.addColorStop(1,n.color+'44');
+      ctx.beginPath();ctx.arc(x,y,isH?n.r+5:n.r,0,Math.PI*2);
+      if(isH){ctx.shadowColor=n.color;ctx.shadowBlur=14;}
+      ctx.fillStyle=gr;ctx.fill();ctx.shadowBlur=0;
+      ctx.strokeStyle=isH?n.color:'rgba(255,255,255,.3)';ctx.lineWidth=isH?2.2:1;ctx.stroke();
+      ctx.fillStyle='#fff';ctx.font=(isH?'bold ':'')+'9px Noto Sans KR,sans-serif';
+      ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(n.label,x,y);});
+    ctx.restore();
+  }
+
+  function getNode(mx,my){
+    return nodes.find(n=>{const dx=px(n.fx)-mx,dy=py(n.fy)-my;return Math.sqrt(dx*dx+dy*dy)<n.r+10;})||null;
+  }
+  function eXY(e){
+    const rect=cv.getBoundingClientRect();
+    const cl=e.touches?e.touches[0]:e;
+    return{x:cl.clientX-rect.left,y:cl.clientY-rect.top};
+  }
+
+  cv.addEventListener('mousemove',e=>{
+    const{x,y}=eXY(e);const n=getNode(x,y);hov=n;
+    if(n){
+      const t=T.find(x2=>x2.id===n.id);
+      ntip.style.opacity='1';ntip.style.left=(e.clientX+14)+'px';ntip.style.top=(e.clientY-10)+'px';
+      ntip.innerHTML='<b style="color:'+n.color+'">'+t.ttl+'</b><br><span style="font-size:10.5px;color:#8A94C0">'+t.src+'</span><br><span style="font-size:10px;color:var(--gold)">클릭 → 탐구 카드로 이동</span>';
+    }else ntip.style.opacity='0';
+    cv.style.cursor=n?'pointer':'default';
+    draw();
+  });
+
+  cv.addEventListener('mouseleave',()=>{hov=null;ntip.style.opacity='0';draw();});
+
+  // ★ 클릭 이동 — home 숨기고 openTopic 호출
+  cv.addEventListener('click',e=>{
+    const{x,y}=eXY(e);const n=getNode(x,y);
+    if(n){
+      document.getElementById('home').style.display='none';
+      openTopic(n.id);
+    }
+  });
+
+  cv.addEventListener('touchend',e=>{
+    e.preventDefault();
+    const touch=e.changedTouches[0];
+    const rect=cv.getBoundingClientRect();
+    const n=getNode(touch.clientX-rect.left,touch.clientY-rect.top);
+    if(n){document.getElementById('home').style.display='none';openTopic(n.id);}
+  },{passive:false});
+
+  draw();
+}
+
+// ── BATTLE
+const BATTLES=[
+  {id:'dv-ar',label:'다윈 vs 아리스토텔레스 — 성공의 조건',
+    L:{name:'찰스 다윈',src:'종의 기원',q:'Not the strongest that survives, but the most adaptable.',ko:'가장 강한 종이 아닌, 변화에 가장 잘 적응하는 종이 살아남는다.',pts:['변화에 유연하게 적응하는 능력이 핵심','강함보다 적응력이 생존을 결정','협력과 즉흥 대처 능력이 승패를 가름','자연선택은 적합한 자를 선택']},
+    R:{name:'아리스토텔레스',src:'니코마코스 윤리학',q:'Excellence is not an act, but a habit.',ko:'탁월함은 행동이 아니라 습관이다.',pts:['반복된 연습이 탁월함의 본질','내적 덕성(virtue)이 성공을 만듦','꾸준한 습관 형성이 환경 변화보다 중요','의지와 반복이 인간 잠재력을 결정']},
+    q:'현대 사회에서 성공하려면 "적응력"과 "습관" 중 무엇이 더 중요한가요?'},
+  {id:'jo-ma',label:'잡스 vs 만델라 — 변화를 만드는 힘',
+    L:{name:'스티브 잡스',src:'스탠퍼드 연설',q:'Stay Hungry. Stay Foolish.',ko:'항상 갈망하고, 항상 우직하게.',pts:['개인의 열정과 집중이 혁신을 만듦','창의적 파괴가 변화의 핵심','경로 의존성이 미래를 형성','한 개인의 결단이 세상을 바꿈']},
+    R:{name:'넬슨 만델라',src:'취임 연설',q:'Education is the most powerful weapon.',ko:'교육은 세상을 바꾸는 가장 강력한 무기.',pts:['개인보다 교육 시스템이 집단 변화 만듦','용서와 협력으로 더 큰 변화 가능','대중 역량 향상이 천재 한 명보다 중요','사회구조 변화 없이 개인 혁신은 한계']},
+    q:'사회를 바꾸는 것은 개인의 혁신인가, 교육을 통한 집단 역량인가?'},
+  {id:'ob-or',label:'오바마 vs 오웰 — 민주주의와 권력',
+    L:{name:'버락 오바마',src:'취임 연설',q:'We are the change that we seek.',ko:'우리가 바로 우리가 추구하는 변화다.',pts:['시민 각자가 변화의 주체','민주적 참여가 핵심 동력','집합행동의 낙관적 가능성','희망과 책임이 공존하는 민주주의']},
+    R:{name:'조지 오웰',src:'1984',q:'Who controls the past controls the future.',ko:'과거를 지배하는 자가 미래를 지배한다.',pts:['권력은 정보 통제를 통해 영속함','시민 선의보다 구조적 권력이 강함','낙관론은 지배 이데올로기에 이용될 수 있음','민주주의도 조작될 수 있는 취약한 시스템']},
+    q:'시민이 변화를 만든다는 낙관론과, 권력은 정보를 통제한다는 경고 — 어느 쪽이 현실에 더 가깝나요?'},
+  {id:'ei-fe',label:'아인슈타인 vs 파인만 — 과학적 사고의 본질',
+    L:{name:'알버트 아인슈타인',src:'인터뷰',q:'Imagination is more important than knowledge.',ko:'상상력이 지식보다 중요하다.',pts:['사고 실험이 과학 혁명을 만듦','기존 틀을 벗어난 상상이 핵심','직관적 이미지로 먼저 사유','아름다운 이론이 옳은 이론']},
+    R:{name:'리처드 파인만',src:'칼텍 강의',q:'Questions that cannot be answered beat answers that cannot be questioned.',ko:'답할 수 없는 질문이 질문할 수 없는 답보다 낫다.',pts:['반증 가능한 주장만이 과학','실험 검증이 상상력보다 우선','자신을 속이지 않는 정직함이 본질','아름다운 이론도 실험 반박하면 틀린 것']},
+    q:'과학 탐구에서 상상력(아인슈타인)과 반증 가능한 질문(파인만) 중 무엇이 더 중요한가요?'}
+];
+let bVote={};
+function initBattle(){
+  const pick=document.getElementById('battlePairs');if(pick.children.length)return;
+  BATTLES.forEach((b,i)=>{
+    const btn=document.createElement('button');btn.className='bpick'+(i===0?' sel':'');btn.textContent=b.label;
+    btn.onclick=()=>{document.querySelectorAll('.bpick').forEach(x=>x.classList.remove('sel'));btn.classList.add('sel');renderBattle(b);};
+    pick.appendChild(btn);
+  });
+  renderBattle(BATTLES[0]);
+}
+
+function renderBattle(b){
+  document.getElementById('battleArena').innerHTML=`
+  <div class="battle-arena">
+    <div class="battle-card" id="bcL">
+      <div style="font-size:9.5px;font-weight:800;color:var(--gold);letter-spacing:.08em;margin-bottom:5px">${b.L.src}</div>
+      <h3>${b.L.name}</h3>
+      <div class="bq">"${b.L.q}"</div>
+      <div style="font-size:11px;color:var(--text3);margin-bottom:9px">🇰🇷 ${b.L.ko}</div>
+      <ul>${b.L.pts.map(p=>`<li>${p}</li>`).join('')}</ul>
+    </div>
+    <div class="bvs">VS</div>
+    <div class="battle-card" id="bcR">
+      <div style="font-size:9.5px;font-weight:800;color:var(--violet);letter-spacing:.08em;margin-bottom:5px">${b.R.src}</div>
+      <h3>${b.R.name}</h3>
+      <div class="bq">"${b.R.q}"</div>
+      <div style="font-size:11px;color:var(--text3);margin-bottom:9px">🇰🇷 ${b.R.ko}</div>
+      <ul>${b.R.pts.map(p=>`<li>${p}</li>`).join('')}</ul>
+    </div>
+  </div>
+  <div class="battle-bot">
+    <div class="bq-main">💬 ${b.q}</div>
+    <div class="bvote-row">
+      <button class="bvote bvote-l" onclick="castVote('L','${b.id}')">👈 ${b.L.name}이 더 설득력 있다</button>
+      <button class="bvote bvote-r" onclick="castVote('R','${b.id}')">${b.R.name}이 더 설득력 있다 👉</button>
+    </div>
+    <div style="font-size:12px;color:var(--text2);margin-bottom:8px;font-weight:600">📝 나의 논거를 입력해보세요:</div>
+    <textarea class="battle-ta" id="bta-${b.id}" placeholder="예: 아리스토텔레스의 관점이 더 설득력 있다. 왜냐하면..."></textarea>
+    <button class="battle-save" onclick="saveBattle('${b.id}','${b.L.name}','${b.R.name}')">💾 포트폴리오에 저장</button>
+    <div class="battle-ok" id="bok-${b.id}">✅ 저장되었습니다!</div>
+  </div>`;
+}
+
+function castVote(side,bid){
+  bVote[bid]=side;
+  document.getElementById('bcL').classList.remove('wl','wr');
+  document.getElementById('bcR').classList.remove('wl','wr');
+  if(side==='L')document.getElementById('bcL').classList.add('wl');
+  else document.getElementById('bcR').classList.add('wr');
+}
+
+function saveBattle(bid,ln,rn){
+  const ta=document.getElementById('bta-'+bid);if(!ta||!ta.value.trim()){alert('논거를 입력해주세요!');return;}
+  const v=bVote[bid];
+  const pf=getPF();
+  pf.unshift({id:'battle-'+bid+'-'+Date.now(),src:'⚔️ 제시문 대결',title:ln+' vs '+rn,
+    memo:'[선택: '+(v==='L'?ln:v==='R'?rn:'미선택')+']\n'+ta.value.trim(),date:new Date().toLocaleDateString('ko-KR')});
+  savePF(pf);
+  const ok=document.getElementById('bok-'+bid);if(ok){ok.style.display='block';setTimeout(()=>ok.style.display='none',2000);}
+}
+
+// ── COMBO
+const CA=['인터스텔라 대사','어린 왕자','잡스 연설','마션','오바마 연설','1984','햄릿','위대한 개츠비','다윈 종의 기원','마리 퀴리','킹 연설','프랭클','아인슈타인','로버트 프로스트','테슬라','만델라','칼 세이건','헤밍웨이','아리스토텔레스','마크 트웨인'];
+const CB=['등비수열·극한','지수함수·로그','미분과 변화율','확률과 통계','벡터 합성','삼각함수','경우의 수','최적화·부등식','상관관계 분석','화학 반응식','기하급수 성장','회귀분석·예측','조건부 확률','적분과 넓이','수열의 극한'];
+const CC=['기후변화·탄소중립','소득 불평등','AI 편향 문제','팬데믹과 감염병','에너지 전환','교육 불평등','세대 갈등','디지털 민주주의','소비자 행동 심리','도시 과밀화','생물 다양성 감소','미디어 알고리즘','저출산·고령화','식량 안보','부의 세습'];
+let comboHist=[],rolling=false;
+
+function rollCombo(){
+  if(rolling)return;rolling=true;
+  const pools=[CA,CB,CC];const chosen=pools.map(p=>p[Math.floor(Math.random()*p.length)]);
+  const slotIds=['slotA','slotB','slotC'],valIds=['slotAv','slotBv','slotCv'];
+  let ticks=0;const total=20;
+  const iv=setInterval(()=>{
+    ticks++;
+    slotIds.forEach((sid,i)=>{
+      const el=document.getElementById(sid);
+      document.getElementById(valIds[i]).textContent=pools[i][Math.floor(Math.random()*pools[i].length)];
+      if(ticks<total)el.classList.add('rolling');else{el.classList.remove('rolling');document.getElementById(valIds[i]).textContent=chosen[i];}
+    });
+    if(ticks>=total){clearInterval(iv);rolling=false;showCombo(chosen[0],chosen[1],chosen[2]);}
+  },80);
+}
+
+function showCombo(a,b,c){
+  document.getElementById('crTitle').textContent='"'+a+'" \u00D7 '+b+' \u00D7 '+c;
+  document.getElementById('crIdea').textContent=a+'에서 발견할 수 있는 '+b+'의 구조를, 현실의 '+c+' 문제에 적용해 탐구해보세요. 이 세 요소가 연결되는 지점에서 독창적인 탐구 주제가 만들어집니다.';
+  document.getElementById('crSteps').innerHTML=[
+    '\u2460 '+a+'의 원문에서 수치·비율·변화·구조에 해당하는 표현을 찾아 밑줄 긋기',
+    '\u2461 그 표현을 '+b+' 개념으로 수식화 또는 그래프로 표현하기',
+    '\u2462 '+c+'의 실제 데이터를 수집해 같은 수식/그래프 구조로 비교하기',
+    '\u2463 "원문이 예측한 것"과 "현실 데이터"의 일치/불일치를 분석하고 이유 논술',
+    '\u2464 세특 탐구 주제: "'+a+'을 통해 발견한 '+b+'의 구조로 '+c+'를 분석하다"'
+  ].map(s=>'<div class="cr-step">'+s+'</div>').join('');
+  document.getElementById('comboResult').style.display='block';
+  comboHist.unshift({a,b,c,l:a.slice(0,6)+'\u00D7'+b.slice(0,6)+'\u00D7'+c.slice(0,6)});
+  if(comboHist.length>8)comboHist.pop();
+  document.getElementById('comboHist').innerHTML='<div style="font-size:10.5px;color:var(--text3);width:100%;margin-bottom:5px">최근 조합:</div>'+
+    comboHist.map((h,i)=>'<span class="ch-tag" onclick="replayCombo('+i+')">'+h.l+'</span>').join('');
+}
+function replayCombo(i){const h=comboHist[i];['slotAv','slotBv','slotCv'].forEach((id,j)=>document.getElementById(id).textContent=[h.a,h.b,h.c][j]);showCombo(h.a,h.b,h.c);}
+
+// ── SIM
+const SIMS=[
+  {id:'time',label:'\u23F1\uFE0F 인터스텔라 — 시간 팽창',title:'1시간 = k년: 시간 팽창 그래프',desc:'밀러 행성에서 1시간=7년. 배율과 체류 시간을 바꾸며 지구와의 나이 차이를 확인하세요.',
+   sliders:[{id:'k',label:'시간 팽창 배율(년/시간)',min:1,max:20,step:0.5,val:7,fmt:v=>v+'년/시간'},{id:'stay',label:'체류 시간(시간)',min:1,max:48,step:1,val:2,fmt:v=>v+'시간'}],
+   draw(ctx,W,H,p){
+    const pad={l:55,r:20,t:26,b:42};const iw=W-pad.l-pad.r,ih=H-pad.t-pad.b;
+    drawGrid(ctx,W,H,pad);
+    const maxT=Math.max(p.stay*2,10),maxY=maxT*p.k*1.1;
+    function tx(t){return pad.l+t/maxT*iw;}function ty(y){return pad.t+ih-(y/maxY*ih);}
+    ctx.beginPath();ctx.strokeStyle='#60C3FF';ctx.lineWidth=2.5;ctx.moveTo(tx(0),ty(0));ctx.lineTo(tx(maxT),ty(maxT*p.k));ctx.stroke();
+    ctx.beginPath();ctx.strokeStyle='#F5C842';ctx.lineWidth=2.5;ctx.moveTo(tx(0),ty(0));ctx.lineTo(tx(maxT),ty(maxT));ctx.stroke();
+    const ex=tx(p.stay);ctx.setLineDash([4,4]);ctx.strokeStyle='rgba(255,255,255,.2)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(ex,pad.t);ctx.lineTo(ex,pad.t+ih);ctx.stroke();ctx.setLineDash([]);
+    [[ex,ty(p.stay*p.k),'#60C3FF'],[ex,ty(p.stay),'#F5C842']].forEach(([x,y,c])=>{ctx.beginPath();ctx.arc(x,y,5,0,Math.PI*2);ctx.fillStyle=c;ctx.fill();});
+    ctx.fillStyle='#60C3FF';ctx.font='bold 11px Noto Sans KR,sans-serif';ctx.textAlign='left';if(ty(p.stay*p.k)>pad.t+14)ctx.fillText('지구: '+(p.stay*p.k).toFixed(1)+'년',ex+8,ty(p.stay*p.k));
+    ctx.fillStyle='#F5C842';ctx.fillText('우주선: '+p.stay+'시간',ex+8,ty(p.stay)-8);
+    axisLabel(ctx,W,H,pad,'우주선 시간(시간)','경과시간(년)');},
+   insight:p=>'체류 '+p.stay+'시간 → 지구에서 '+(p.stay*p.k).toFixed(1)+'년 경과. 나이 차이: 약 '+(p.stay*p.k).toFixed(1)+'년.'},
+  {id:'food',label:'\uD83E\uDD54 마션 — 감자 생존',title:'1일 칼로리 조절로 몇 일을 버틸 수 있나?',desc:'와트니는 300일치 식량으로 1,425일을 버텨야 합니다. 슬라이더로 조건을 바꿔보세요.',
+   sliders:[{id:'daily',label:'1일 칼로리(kcal)',min:500,max:2500,step:100,val:1500,fmt:v=>v+'kcal'},{id:'potato',label:'감자 1개 칼로리',min:50,max:120,step:5,val:77,fmt:v=>v+'kcal'},{id:'harvest',label:'월 수확 감자 수',min:50,max:400,step:10,val:120,fmt:v=>v+'개'}],
+   draw(ctx,W,H,p){
+    const pad={l:55,r:20,t:30,b:42};const iw=W-pad.l-pad.r,ih=H-pad.t-pad.b;
+    const initF=300*p.daily,dh=(p.harvest/30)*p.potato,net=p.daily-dh;
+    const totalD=net>0?Math.round(initF/net):9999;const maxD=Math.min(Math.max(totalD*1.2,1500),3000);
+    drawGrid(ctx,W,H,pad);
+    function tx(d){return pad.l+d/maxD*iw;}function ty(v){return pad.t+ih-(v/initF*ih);}
+    ctx.beginPath();ctx.strokeStyle='#F5C842';ctx.lineWidth=2.5;ctx.moveTo(tx(0),ty(initF));
+    for(let d=0;d<=maxD;d++){const f=initF-net*d;if(f<=0){ctx.lineTo(tx(d),ty(0));break;}ctx.lineTo(tx(d),ty(f));}ctx.stroke();
+    if(1425<=maxD){ctx.setLineDash([6,4]);ctx.strokeStyle='rgba(255,112,150,.7)';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(tx(1425),pad.t);ctx.lineTo(tx(1425),pad.t+ih);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle='#FF7096';ctx.font='10px sans-serif';ctx.textAlign='center';ctx.fillText('구조선(1425일)',tx(1425),pad.t+11);}
+    if(totalD<maxD){ctx.beginPath();ctx.arc(tx(totalD),ty(0),5,0,Math.PI*2);ctx.fillStyle='#FF7096';ctx.fill();ctx.fillStyle='#FF7096';ctx.font='bold 11px Noto Sans KR,sans-serif';ctx.textAlign='center';ctx.fillText(totalD+'일 소진',tx(totalD),ty(0)-10);}
+    axisLabel(ctx,W,H,pad,'일(day)','남은 식량(kcal)');},
+   insight:p=>{const net=p.daily-(p.harvest/30)*p.potato;const d=net>0?Math.round(300*p.daily/net):Infinity;return net<=0?'수확 칼로리가 소비를 초과! 이론상 무한 생존 가능합니다 \uD83C\uDF89':'약 '+d+'일 생존 가능 — '+(d>=1425?'\u2705 구조 성공!':'\u274C 구조 전 식량 소진.');}},
+  {id:'darwin',label:'\uD83E\uDD8B 다윈 — 자연선택',title:'세대별 형질 비율 변화',desc:'페퍼드 나방처럼, 환경 압력에 따라 형질 비율이 세대별로 어떻게 변하는지 시뮬레이션하세요.',
+   sliders:[{id:'initW',label:'초기 흰 나방 비율(%)',min:10,max:90,step:5,val:80,fmt:v=>v+'%'},{id:'survW',label:'흰 나방 생존율(%)',min:10,max:90,step:5,val:40,fmt:v=>v+'%'},{id:'survB',label:'검은 나방 생존율(%)',min:10,max:90,step:5,val:75,fmt:v=>v+'%'}],
+   draw(ctx,W,H,p){
+    const pad={l:50,r:20,t:26,b:42};const iw=W-pad.l-pad.r,ih=H-pad.t-pad.b;
+    const GEN=20;let w=p.initW/100,b=1-w;const ws=[w],bs=[b];
+    for(let g=0;g<GEN;g++){const nw=w*p.survW/100,nb=b*p.survB/100,tot=nw+nb;w=nw/tot;b=nb/tot;ws.push(w);bs.push(b);}
+    drawGrid(ctx,W,H,pad);
+    function tx(g){return pad.l+g/GEN*iw;}function ty(v){return pad.t+ih*(1-v);}
+    ctx.beginPath();ctx.strokeStyle='#E8E8E8';ctx.lineWidth=2.5;ws.forEach((v,i)=>{if(i===0)ctx.moveTo(tx(i),ty(v));else ctx.lineTo(tx(i),ty(v));});ctx.stroke();
+    ctx.beginPath();ctx.strokeStyle='#888';ctx.lineWidth=2.5;bs.forEach((v,i)=>{if(i===0)ctx.moveTo(tx(i),ty(v));else ctx.lineTo(tx(i),ty(v));});ctx.stroke();
+    ctx.fillStyle='#E8E8E8';ctx.font='bold 11px sans-serif';ctx.textAlign='right';ctx.fillText('흰: '+(ws[GEN]*100).toFixed(1)+'%',pad.l+iw-4,ty(ws[GEN])-6);
+    ctx.fillStyle='#aaa';ctx.fillText('검은: '+(bs[GEN]*100).toFixed(1)+'%',pad.l+iw-4,ty(bs[GEN])+14);
+    axisLabel(ctx,W,H,pad,'세대(Generation)','비율');},
+   insight:p=>{let w=p.initW/100,b=1-w;for(let i=0;i<20;i++){const nw=w*p.survW/100,nb=b*p.survB/100,t=nw+nb;w=nw/t;b=nb/t;}return '20세대 후 — 흰 나방: '+(w*100).toFixed(1)+'%, 검은 나방: '+(b*100).toFixed(1)+'%. '+(w>b?'흰 나방 우세.':'검은 나방 우세.');}},
+];
+
+function drawGrid(ctx,W,H,pad){
+  ctx.strokeStyle='rgba(255,255,255,.06)';ctx.lineWidth=1;
+  for(let i=0;i<=5;i++){
+    ctx.beginPath();ctx.moveTo(pad.l+(W-pad.l-pad.r)*i/5,pad.t);ctx.lineTo(pad.l+(W-pad.l-pad.r)*i/5,pad.t+(H-pad.t-pad.b));ctx.stroke();
+    ctx.beginPath();ctx.moveTo(pad.l,pad.t+(H-pad.t-pad.b)*i/5);ctx.lineTo(pad.l+(W-pad.l-pad.r),pad.t+(H-pad.t-pad.b)*i/5);ctx.stroke();
+  }
+  ctx.strokeStyle='rgba(255,255,255,.25)';ctx.lineWidth=1.5;
+  ctx.beginPath();ctx.moveTo(pad.l,pad.t);ctx.lineTo(pad.l,pad.t+(H-pad.t-pad.b));ctx.lineTo(pad.l+(W-pad.l-pad.r),pad.t+(H-pad.t-pad.b));ctx.stroke();
+}
+function axisLabel(ctx,W,H,pad,xLabel,yLabel){
+  ctx.fillStyle='rgba(255,255,255,.35)';ctx.font='10px sans-serif';ctx.textAlign='center';
+  ctx.fillText(xLabel,pad.l+(W-pad.l-pad.r)/2,H-8);
+  ctx.save();ctx.translate(13,H/2);ctx.rotate(-Math.PI/2);ctx.fillText(yLabel,0,0);ctx.restore();
+}
+
+let curSim=null,simP={};
+function initSim(){
+  const pick=document.getElementById('simPick');if(pick.children.length)return;
+  SIMS.forEach((s,i)=>{
+    const btn=document.createElement('button');btn.className='spick'+(i===0?' on':'');btn.textContent=s.label;
+    btn.onclick=()=>{document.querySelectorAll('.spick').forEach(b=>b.classList.remove('on'));btn.classList.add('on');loadSim(s);};
+    pick.appendChild(btn);
+  });
+  loadSim(SIMS[0]);
+}
+function loadSim(s){
+  curSim=s;simP={};s.sliders.forEach(sl=>simP[sl.id]=sl.val);
+  document.getElementById('simTitle').textContent=s.title;
+  document.getElementById('simDesc').textContent=s.desc;
+  document.getElementById('simSliders').innerHTML=s.sliders.map(sl=>`
+  <div class="srow">
+    <label>${sl.label}</label>
+    <input type="range" min="${sl.min}" max="${sl.max}" step="${sl.step}" value="${sl.val}"
+      oninput="simP['${sl.id}']=+this.value;document.getElementById('sv_${sl.id}').textContent='${sl.fmt(''+sl.val)}'.replace(/\\d+/,this.value);drawSim()">
+    <div class="sval" id="sv_${sl.id}">${sl.fmt(sl.val)}</div>
+  </div>`).join('');
+  // fix: set real fmt on load
+  s.sliders.forEach(sl=>{
+    const el=document.getElementById('sv_'+sl.id);
+    const inp=document.querySelector(`input[oninput*="'${sl.id}'"]`);
+    if(el&&inp)el.textContent=sl.fmt(sl.val);
+    if(inp)inp.addEventListener('input',function(){
+      const sv=document.getElementById('sv_'+sl.id);
+      if(sv)sv.textContent=sl.fmt(+this.value);
+    });
+  });
+  drawSim();
+}
+function drawSim(){
+  if(!curSim)return;
+  const cv=document.getElementById('simCanvas');const DPR=window.devicePixelRatio||1;
+  const W=cv.offsetWidth||600,H=200;cv.width=W*DPR;cv.height=H*DPR;
+  const ctx=cv.getContext('2d');ctx.scale(DPR,DPR);
+  curSim.draw(ctx,W,H,simP);
+  const ins=document.getElementById('simInsight');ins.style.display='block';ins.textContent=curSim.insight(simP);
+}
+
+// ── INIT
+renderHome();
+</script>
+</body>
+</html>
